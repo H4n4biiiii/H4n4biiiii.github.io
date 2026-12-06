@@ -3,11 +3,13 @@ const SITE = {
   name: 'Hanabiiiii',
   nickname: 'Hanabiiiii',
   role: 'Information security student',
-  bio: 'Góc nhỏ ghi lại quá trình học an ninh mạng, nghiên cứu và giải CTF.',
+  bio: "Hi, I'm Lê Chí Sỹ (Hanabiiiii), currently an Information Security student at the Academy of Cryptography Techniques (KMA) and a member of KCSC. My primary focus is on Malware Analysis and Reverse Engineering, with a growing interest in Binary Exploitation and IoT Hacking.",
   interests: ['PWN', 'Reverse Engineering', 'Malware', 'Windows Internals', 'CTF'],
   achievements: [], // Ví dụ: 'Tên chứng chỉ — năm'
   projects: [], // Ví dụ: { title: 'My project', description: 'Mô tả', url: 'https://github.com/...' }
-  contacts: [], // Ví dụ: { label: 'GitHub', url: 'https://github.com/...' }
+  contacts: [
+    { label: 'Discord', url: 'https://discord.com/users/1421073974753886230' }
+  ], // Ví dụ: { label: 'GitHub', url: 'https://github.com/...' }
   avatar: 'assets/ame-idle-v8.png',
   // enabled: bật/tắt app; desktop: hiện icon; startup: tự mở khi vào trang.
   // position: [x, y, width, height] trên desktop 1200×750 (tuỳ chọn).
