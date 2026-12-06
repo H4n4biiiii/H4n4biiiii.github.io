@@ -4,7 +4,7 @@ const SITE = {
   nickname: 'Hanabiiiii',
   role: 'Information security student',
   bio: "Hi, I'm Lê Chí Sỹ (Hanabiiiii), currently an Information Security student at the Academy of Cryptography Techniques (KMA) and a member of KCSC. My primary focus is on Malware Analysis and Reverse Engineering, with a growing interest in Binary Exploitation and IoT Hacking.",
-  interests: ['PWN', 'Reverse Engineering', 'Malware', 'Windows Internals', 'CTF'],
+  interests: ['PWN', 'Reverse Engineering', 'Malware', 'Windows Internals', 'CTF', 'IOT Hacking'],
   achievements: [], // Ví dụ: 'Tên chứng chỉ — năm'
   projects: [], // Ví dụ: { title: 'My project', description: 'Mô tả', url: 'https://github.com/...' }
   contacts: [
