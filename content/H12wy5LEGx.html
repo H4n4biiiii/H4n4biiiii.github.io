@@ -1,0 +1,655 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Windows API</title><style>:root{--article-font:'Segoe UI',Arial,sans-serif;--code-font:'Cascadia Code',Consolas,'Liberation Mono',monospace;--article-size:16px;--ink:#30263e;--accent:#5424ac}
+*{box-sizing:border-box}body{font-family:var(--article-font);font-size:var(--article-size);line-height:1.75;color:var(--ink);background:#fffaff;max-width:980px;margin:22px auto;padding:0 24px;overflow-wrap:break-word}h1,h2,h3,h4{font-family:var(--article-font);line-height:1.35;color:var(--accent);margin:1.35em 0 .55em}h1{font-size:1.85em;border-bottom:1px solid #d7c2e9;padding-bottom:.35em}h2{font-size:1.4em}h3{font-size:1.15em}p{margin:.75em 0}a{color:var(--accent)}img{max-width:100%;height:auto;vertical-align:middle}pre{font-family:var(--code-font);font-size:13px;line-height:1.65;background:#242031;color:#f4eafc;padding:14px 16px;border:1px solid #bfa6e0;border-left:3px solid #8254d0;overflow:auto;white-space:pre;overflow-wrap:normal;tab-size:4}code{font-family:var(--code-font);font-size:.9em}pre code{font-size:inherit;white-space:pre}p code,li code,td code{background:#eee2f7;color:#512a86;padding:.12em .25em;overflow-wrap:anywhere} .code-label{font:12px var(--code-font);color:#6b5095;margin-bottom:-.55em} .line-number{display:inline-block;min-width:3.5em;text-align:right;padding-right:1.2em;color:#a599bf;user-select:none}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}td,th{border:1px solid #c8aedc;padding:7px 10px;text-align:left}th{background:#efddf4}blockquote{border-left:3px solid #bca1e8;padding:3px 14px;background:#f6ecfa;margin-left:0}hr{border:0;border-top:1px solid #d7c2e9}mark{background:#f8efa5} @media(max-width:600px){body{padding:0 12px;font-size:15px}}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #49483e }
+.highlight { background: #272822; color: #F8F8F2 }
+.highlight .c { color: #959077 } /* Comment */
+.highlight .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.highlight .esc { color: #F8F8F2 } /* Escape */
+.highlight .g { color: #F8F8F2 } /* Generic */
+.highlight .k { color: #66D9EF } /* Keyword */
+.highlight .l { color: #AE81FF } /* Literal */
+.highlight .n { color: #F8F8F2 } /* Name */
+.highlight .o { color: #FF4689 } /* Operator */
+.highlight .x { color: #F8F8F2 } /* Other */
+.highlight .p { color: #F8F8F2 } /* Punctuation */
+.highlight .ch { color: #959077 } /* Comment.Hashbang */
+.highlight .cm { color: #959077 } /* Comment.Multiline */
+.highlight .cp { color: #959077 } /* Comment.Preproc */
+.highlight .cpf { color: #959077 } /* Comment.PreprocFile */
+.highlight .c1 { color: #959077 } /* Comment.Single */
+.highlight .cs { color: #959077 } /* Comment.Special */
+.highlight .gd { color: #FF4689 } /* Generic.Deleted */
+.highlight .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F8F8F2 } /* Generic.Error */
+.highlight .gh { color: #F8F8F2 } /* Generic.Heading */
+.highlight .gi { color: #A6E22E } /* Generic.Inserted */
+.highlight .go { color: #66D9EF } /* Generic.Output */
+.highlight .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #959077 } /* Generic.Subheading */
+.highlight .gt { color: #F8F8F2 } /* Generic.Traceback */
+.highlight .kc { color: #66D9EF } /* Keyword.Constant */
+.highlight .kd { color: #66D9EF } /* Keyword.Declaration */
+.highlight .kn { color: #FF4689 } /* Keyword.Namespace */
+.highlight .kp { color: #66D9EF } /* Keyword.Pseudo */
+.highlight .kr { color: #66D9EF } /* Keyword.Reserved */
+.highlight .kt { color: #66D9EF } /* Keyword.Type */
+.highlight .ld { color: #E6DB74 } /* Literal.Date */
+.highlight .m { color: #AE81FF } /* Literal.Number */
+.highlight .s { color: #E6DB74 } /* Literal.String */
+.highlight .na { color: #A6E22E } /* Name.Attribute */
+.highlight .nb { color: #F8F8F2 } /* Name.Builtin */
+.highlight .nc { color: #A6E22E } /* Name.Class */
+.highlight .no { color: #66D9EF } /* Name.Constant */
+.highlight .nd { color: #A6E22E } /* Name.Decorator */
+.highlight .ni { color: #F8F8F2 } /* Name.Entity */
+.highlight .ne { color: #A6E22E } /* Name.Exception */
+.highlight .nf { color: #A6E22E } /* Name.Function */
+.highlight .nl { color: #F8F8F2 } /* Name.Label */
+.highlight .nn { color: #F8F8F2 } /* Name.Namespace */
+.highlight .nx { color: #A6E22E } /* Name.Other */
+.highlight .py { color: #F8F8F2 } /* Name.Property */
+.highlight .nt { color: #FF4689 } /* Name.Tag */
+.highlight .nv { color: #F8F8F2 } /* Name.Variable */
+.highlight .ow { color: #FF4689 } /* Operator.Word */
+.highlight .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.highlight .w { color: #F8F8F2 } /* Text.Whitespace */
+.highlight .mb { color: #AE81FF } /* Literal.Number.Bin */
+.highlight .mf { color: #AE81FF } /* Literal.Number.Float */
+.highlight .mh { color: #AE81FF } /* Literal.Number.Hex */
+.highlight .mi { color: #AE81FF } /* Literal.Number.Integer */
+.highlight .mo { color: #AE81FF } /* Literal.Number.Oct */
+.highlight .sa { color: #E6DB74 } /* Literal.String.Affix */
+.highlight .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.highlight .sc { color: #E6DB74 } /* Literal.String.Char */
+.highlight .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.highlight .sd { color: #E6DB74 } /* Literal.String.Doc */
+.highlight .s2 { color: #E6DB74 } /* Literal.String.Double */
+.highlight .se { color: #AE81FF } /* Literal.String.Escape */
+.highlight .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.highlight .si { color: #E6DB74 } /* Literal.String.Interpol */
+.highlight .sx { color: #E6DB74 } /* Literal.String.Other */
+.highlight .sr { color: #E6DB74 } /* Literal.String.Regex */
+.highlight .s1 { color: #E6DB74 } /* Literal.String.Single */
+.highlight .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.highlight .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #A6E22E } /* Name.Function.Magic */
+.highlight .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.highlight .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.highlight .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.highlight .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.highlight .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style></head><body><h1>Windows API</h1>
+<p>Windows API, thường được gọi là Win32 API, là tập hợp các hàm, cấu trúc dữ liệu, hằng số và giao diện do Microsoft cung cấp để chương trình tương tác với hệ điều hành Windows.<br>
+Thông qua Windows API, chương trình có thể:</p>
+<pre class="highlight"><code>Tạo và quản lý tiến trình, luồng.
+Đọc và ghi tệp.
+Cấp phát và bảo vệ bộ nhớ.
+Tạo cửa sổ, hộp thoại, menu.
+Truy cập Registry.
+Giao tiếp mạng.
+Kiểm tra thông tin máy tính và người dùng.
+Giao tiếp với dịch vụ, driver hoặc thiết bị.
+Thực hiện các chức năng bảo mật và xác thực.</code></pre>
+<p>Windows API không chỉ được dùng bởi malware. Nó được sử dụng trong hầu hết phần mềm Windows:</p>
+<pre class="highlight"><code>Phần mềm thông thường.
+Công cụ quản trị hệ thống.
+Antivirus và EDR.
+Công cụ red team.
+Debugger.
+Malware.
+Driver và các sản phẩm bảo mật.</code></pre>
+<p>Điểm khác biệt nằm ở mục đích và chuỗi hành vi, không phải chỉ ở việc một API cụ thể xuất hiện.</p>
+<h2>Cấu trúc của API</h2>
+<p>Cấu trúc của Win32 API được phân chia theo mô hình từ trên xuống dưới, bao gồm các thành phần kỹ thuật sau:</p>
+<ul>
+<li>API: Khái niệm chung chỉ bất kỳ lời gọi hàm nào trong cấu trúc Win32.</li>
+<li>Header files/Imports: Định nghĩa các thư viện cần nạp tại thời điểm thực thi (run-time) và sử dụng con trỏ (pointer) để xác định địa chỉ hàm.</li>
+<li>Core DLLs: Nhóm các thư viện liên kết động cốt lõi (KERNEL32.DLL, USER32.DLL, ADVAPI32.DLL) cung cấp các dịch vụ hệ thống và người dùng độc lập với hệ thống con.</li>
+<li>Supplemental DLLs: Bao gồm khoảng 36 DLL bổ sung (NTDLL, COM, FVEAPI...) quản lý các hệ thống con cụ thể của hệ điều hành.</li>
+<li>Call Structures: Cấu trúc định nghĩa định dạng của lời gọi API và các tham số đi kèm.</li>
+<li>API Calls: Các lệnh gọi hàm thực tế được mã nguồn ứng dụng khởi tạo thông qua địa chỉ con trỏ.</li>
+<li>In/Out Parameters: Các giá trị đầu vào ([in]) và đầu ra ([out]) được quy định nghiêm ngặt bởi cấu trúc hàm.</li>
+</ul>
+<h1>Các loại Dll chính</h1>
+<p>Kernel32.dll : Cung cấp các API liên quan đến</p>
+<pre class="highlight"><code>Tiến trình.
+Luồng.
+Bộ nhớ.
+Tệp.
+Đồng bộ hóa.
+Dynamic library.
+Môi trường hệ thống.</code></pre>
+<p>User32.dll : Liên quan đến giao diện người dùng:</p>
+<pre class="highlight"><code>Cửa sổ.
+Keyboard.
+Mouse.
+Message loop.
+Hook giao diện.
+Dialog.</code></pre>
+<p>Advapi32.dll : Liên quan đến:</p>
+<pre class="highlight"><code>Registry.
+Service.
+Token.
+Quyền truy cập.
+Security descriptor.
+Event logging.</code></pre>
+<h2>Supplemental DLLs</h2>
+<table>
+<thead>
+<tr>
+<th>DLL</th>
+<th>Chức năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ntdll.dll</code></td>
+<td>Native API, system-call stubs, loader, runtime nội bộ</td>
+</tr>
+<tr>
+<td><code>ws2_32.dll</code></td>
+<td>Winsock và networking</td>
+</tr>
+<tr>
+<td><code>wininet.dll</code></td>
+<td>Giao tiếp Internet mức cao</td>
+</tr>
+<tr>
+<td><code>winhttp.dll</code></td>
+<td>HTTP client</td>
+</tr>
+<tr>
+<td><code>crypt32.dll</code></td>
+<td>Certificate và cryptography</td>
+</tr>
+<tr>
+<td><code>bcrypt.dll</code></td>
+<td>Cryptography thế hệ mới</td>
+</tr>
+<tr>
+<td><code>ole32.dll</code></td>
+<td>COM</td>
+</tr>
+<tr>
+<td><code>shell32.dll</code></td>
+<td>Windows Shell</td>
+</tr>
+<tr>
+<td><code>psapi.dll</code></td>
+<td>Thông tin tiến trình và module</td>
+</tr>
+<tr>
+<td><code>dbghelp.dll</code></td>
+<td>Debugging và symbol</td>
+</tr>
+<tr>
+<td><code>fveapi.dll</code></td>
+<td>Một số chức năng liên quan BitLocker</td>
+</tr>
+</tbody>
+</table>
+<h1>Call structure</h1>
+<p>Call structure là định nghĩa chính xác của hàm:</p>
+<ul>
+<li>Kiểu trả về.</li>
+<li>Tên hàm.</li>
+<li>Danh sách tham số.</li>
+<li>Tham số đầu vào.</li>
+<li>Tham số đầu ra.</li>
+</ul>
+<p>Ví dụ:</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">BOOL</span><span class="w"> </span><span class="nf">WriteProcessMemory</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="n">HANDLE</span><span class="w">  </span><span class="n">hProcess</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">    </span><span class="n">LPVOID</span><span class="w">  </span><span class="n">lpBaseAddress</span><span class="p">,</span>
+<span class="line-number">4</span><span class="w">    </span><span class="n">LPCVOID</span><span class="w"> </span><span class="n">lpBuffer</span><span class="p">,</span>
+<span class="line-number">5</span><span class="w">    </span><span class="n">SIZE_T</span><span class="w">  </span><span class="n">nSize</span><span class="p">,</span>
+<span class="line-number">6</span><span class="w">    </span><span class="n">SIZE_T</span><span class="w">  </span><span class="o">*</span><span class="n">lpNumberOfBytesWritten</span>
+<span class="line-number">7</span><span class="p">);</span></code></pre>
+<h1>Input và output parameters</h1>
+<p>Microsoft thường đánh dấu tham số bằng:</p>
+<pre class="highlight"><code>[in]
+[out]
+[in, out]
+[optional]</code></pre>
+<p>Ví dụ:</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">BOOL</span><span class="w"> </span><span class="nf">WriteProcessMemory</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">  </span><span class="p">[</span><span class="n">in</span><span class="p">]</span><span class="w">  </span><span class="n">HANDLE</span><span class="w">  </span><span class="n">hProcess</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">  </span><span class="p">[</span><span class="n">in</span><span class="p">]</span><span class="w">  </span><span class="n">LPVOID</span><span class="w">  </span><span class="n">lpBaseAddress</span><span class="p">,</span>
+<span class="line-number">4</span><span class="w">  </span><span class="p">[</span><span class="n">in</span><span class="p">]</span><span class="w">  </span><span class="n">LPCVOID</span><span class="w"> </span><span class="n">lpBuffer</span><span class="p">,</span>
+<span class="line-number">5</span><span class="w">  </span><span class="p">[</span><span class="n">in</span><span class="p">]</span><span class="w">  </span><span class="n">SIZE_T</span><span class="w">  </span><span class="n">nSize</span><span class="p">,</span>
+<span class="line-number">6</span><span class="w">  </span><span class="p">[</span><span class="n">out</span><span class="p">]</span><span class="w"> </span><span class="n">SIZE_T</span><span class="w">  </span><span class="o">*</span><span class="n">lpNumberOfBytesWritten</span>
+<span class="line-number">7</span><span class="p">);</span></code></pre>
+<p>Ý nghĩa</p>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Giải thích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hProcess</code></td>
+<td>Handle tới tiến trình đích</td>
+</tr>
+<tr>
+<td><code>lpBaseAddress</code></td>
+<td>Địa chỉ cần ghi trong tiến trình đích</td>
+</tr>
+<tr>
+<td><code>lpBuffer</code></td>
+<td>Bộ đệm nguồn của chương trình hiện tại</td>
+</tr>
+<tr>
+<td><code>nSize</code></td>
+<td>Số byte cần ghi</td>
+</tr>
+<tr>
+<td><code>lpNumberOfBytesWritten</code></td>
+<td>Nhận số byte thực tế đã ghi</td>
+</tr>
+</tbody>
+</table>
+<h1>Import Address Table</h1>
+<p>Đối với C/C++, compiler và linker tạo thông tin import trong PE file.<br>
+Khi chương trình được nạp:</p>
+<ul>
+<li>Windows loader đọc danh sách DLL cần thiết.</li>
+<li>Loader ánh xạ DLL vào tiến trình.</li>
+<li>Loader tìm các exported function.</li>
+<li>Loader ghi địa chỉ của chúng vào Import Address Table – IAT.</li>
+<li>Chương trình gọi hàm thông qua địa chỉ trong IAT.</li>
+</ul>
+<h1>Dynamic API resolution</h1>
+<p>Chương trình cũng có thể tự tìm API trong runtime:</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">HMODULE</span><span class="w"> </span><span class="k">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetModuleHandleW</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;kernel32.dll&quot;</span><span class="p">);</span>
+<span class="line-number">2</span>
+<span class="line-number">3</span><span class="n">FARPROC</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetProcAddress</span><span class="p">(</span>
+<span class="line-number">4</span><span class="w">    </span><span class="k">module</span><span class="p">,</span>
+<span class="line-number">5</span><span class="w">    </span><span class="s">&quot;VirtualAlloc&quot;</span>
+<span class="line-number">6</span><span class="p">);</span></code></pre>
+<h2>Quy tắc đặt tên API</h2>
+<p><img src="https://hackmd.io/_uploads/rJvf79U4Gg.png" alt="image"></p>
+<h1>Các kiểu dữ liệu Thường gặp</h1>
+<table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOOL</code></td>
+<td>Giá trị đúng/sai kiểu Windows</td>
+</tr>
+<tr>
+<td><code>DWORD</code></td>
+<td>Số nguyên không dấu 32-bit</td>
+</tr>
+<tr>
+<td><code>WORD</code></td>
+<td>Số nguyên 16-bit</td>
+</tr>
+<tr>
+<td><code>BYTE</code></td>
+<td>Một byte</td>
+</tr>
+<tr>
+<td><code>HANDLE</code></td>
+<td>Handle tới object Windows</td>
+</tr>
+<tr>
+<td><code>HMODULE</code></td>
+<td>Handle tới module</td>
+</tr>
+<tr>
+<td><code>HWND</code></td>
+<td>Handle tới cửa sổ</td>
+</tr>
+<tr>
+<td><code>LPVOID</code></td>
+<td>Con trỏ <code>void*</code></td>
+</tr>
+<tr>
+<td><code>LPCVOID</code></td>
+<td>Con trỏ chỉ đọc <code>const void*</code></td>
+</tr>
+<tr>
+<td><code>LPSTR</code></td>
+<td>Con trỏ chuỗi ANSI có thể sửa</td>
+</tr>
+<tr>
+<td><code>LPCSTR</code></td>
+<td>Con trỏ chuỗi ANSI chỉ đọc</td>
+</tr>
+<tr>
+<td><code>LPWSTR</code></td>
+<td>Con trỏ chuỗi Unicode có thể sửa</td>
+</tr>
+<tr>
+<td><code>LPCWSTR</code></td>
+<td>Con trỏ chuỗi Unicode chỉ đọc</td>
+</tr>
+<tr>
+<td><code>SIZE_T</code></td>
+<td>Kiểu kích thước phụ thuộc kiến trúc</td>
+</tr>
+<tr>
+<td><code>DWORD_PTR</code></td>
+<td>Số nguyên đủ lớn để chứa con trỏ</td>
+</tr>
+<tr>
+<td><code>FARPROC</code></td>
+<td>Con trỏ tổng quát tới function</td>
+</tr>
+</tbody>
+</table>
+<p>Tiền tố thường có ý nghĩa sau :</p>
+<pre class="highlight"><code>P   = pointer
+LP  = long pointer, tên gọi lịch sử
+C   = const
+W   = wide character
+STR = string</code></pre>
+<ul>
+<li><code>object </code> : Đối tượng Windows, là một cấu trúc dữ liệu được khởi tạo và quản lý bởi trình quản lý đối tượng (Object Manager) bên trong nhân hệ điều hành (Kernel). Cấu trúc này dùng để đại diện và lưu trữ trạng thái của một tài nguyên hệ thống.</li>
+<li>Các loại Object phổ biến: Tệp tin (File), tiến trình (Process), luồng (Thread), công cụ đồng bộ hóa (Mutex, Semaphore, Event), hoặc các kết nối mạng (Socket).</li>
+<li>Cơ chế hoạt động với HANDLE: Các phần mềm hoạt động ở chế độ người dùng (User-mode) không có đặc quyền truy xuất trực tiếp vào cấu trúc dữ liệu của Object trên RAM. Thay vào đó, hệ điều hành trả về một HANDLE (một giá trị chỉ mục định danh). Ứng dụng sẽ sử dụng giá trị HANDLE này làm tham số trong các lệnh gọi Windows API để yêu cầu Kernel thực hiện thay đổi lên Object tương ứng.</li>
+<li><code>module </code> : Module là một tệp nhị phân chứa mã lệnh máy (executable code) và dữ liệu, đã được trình nạp của hệ điều hành (Windows Loader) phân bổ và ánh xạ (map) vào không gian địa chỉ ảo của một tiến trình đang thực thi, Giá trị HMODULE mà bạn thấy trong bảng thực chất là một con trỏ (pointer) trỏ tới địa chỉ bộ nhớ cơ sở (Base Address) – tức là vị trí bắt đầu của Module đó bên trong không gian bộ nhớ của tiến trình.</li>
+</ul>
+<h1>Handle</h1>
+<p>Trong máy tính, Handle là một tham chiếu (định danh) trừu tượng được hệ điều hành cấp để chương trình có thể truy xuất, quản lý các tài nguyên như file, tiến trình, luồng, hoặc cửa sổ ứng dụng. Nó hoạt động giống như một chiếc chìa khóa giúp phần mềm tương tác với các đối tượng trong bộ nhớ.<br>
+Ví dụ object có thể là:</p>
+<pre class="highlight"><code>Process.
+Thread.
+File.
+Event.
+Mutex.
+Token.
+Registry key.
+Window.</code></pre>
+<p>Ví dụ mở 1 process</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">hProcess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenProcess</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="n">PROCESS_QUERY_INFORMATION</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="line-number">4</span><span class="w">    </span><span class="n">pid</span>
+<span class="line-number">5</span><span class="p">);</span></code></pre>
+<p>Chương trình không nhận trực tiếp cấu trúc kernel của process. Nó nhận một handle để tham chiếu tới object đó.<br>
+Khi không dùng nữa, handle thường phải được đóng:</p>
+<pre class="highlight"><code>CloseHandle(hProcess);</code></pre>
+<p>Không đóng handle có thể gây handle leak.</p>
+<h1>Windows API trong PowerShell</h1>
+<p>PowerShell chạy trên <code>.NET</code> nên có thể sử dụng P/Invoke thông qua <code>Add-Type</code>.<br>
+Ví dụ khai báo :</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">$MethodDefinition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">@</span><span class="s">&quot;</span>
+<span class="line-number">2</span><span class="k">using</span><span class="w"> </span><span class="n">System</span><span class="p">;</span>
+<span class="line-number">3</span><span class="k">using</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Runtime</span><span class="p">.</span><span class="n">InteropServices</span><span class="p">;</span>
+<span class="line-number">4</span>
+<span class="line-number">5</span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">NativeMethods</span>
+<span class="line-number">6</span><span class="p">{</span>
+<span class="line-number">7</span><span class="w">    </span><span class="p">[</span><span class="n">DllImport</span><span class="p">(</span><span class="s">&quot;kernel32.dll&quot;</span><span class="p">,</span>
+<span class="line-number">8</span><span class="w">        </span><span class="n">CharSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CharSet</span><span class="p">.</span><span class="n">Unicode</span><span class="p">,</span>
+<span class="line-number">9</span><span class="w">        </span><span class="n">SetLastError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">)]</span>
+<span class="line-number">10</span><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="n">IntPtr</span><span class="w"> </span><span class="n">GetModuleHandle</span><span class="p">(</span>
+<span class="line-number">11</span><span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">lpModuleName</span>
+<span class="line-number">12</span><span class="w">    </span><span class="p">);</span>
+<span class="line-number">13</span>
+<span class="line-number">14</span><span class="w">    </span><span class="p">[</span><span class="n">DllImport</span><span class="p">(</span><span class="s">&quot;kernel32.dll&quot;</span><span class="p">,</span>
+<span class="line-number">15</span><span class="w">        </span><span class="n">CharSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CharSet</span><span class="p">.</span><span class="n">Ansi</span><span class="p">,</span>
+<span class="line-number">16</span><span class="w">        </span><span class="n">SetLastError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">)]</span>
+<span class="line-number">17</span><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="n">IntPtr</span><span class="w"> </span><span class="n">GetProcAddress</span><span class="p">(</span>
+<span class="line-number">18</span><span class="w">        </span><span class="n">IntPtr</span><span class="w"> </span><span class="n">hModule</span><span class="p">,</span>
+<span class="line-number">19</span><span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">procName</span>
+<span class="line-number">20</span><span class="w">    </span><span class="p">);</span>
+<span class="line-number">21</span><span class="p">}</span>
+<span class="line-number">22</span><span class="s">&quot;@</span></code></pre>
+<p>Compile thành type <code>.NET</code>:</p>
+<pre class="highlight"><code>Add-Type -TypeDefinition $MethodDefinition</code></pre>
+<p>Gọi API:</p>
+<pre class="highlight"><code>$module = [NativeMethods]::GetModuleHandle(
+    &quot;kernel32.dll&quot;
+)</code></pre>
+<p>Add-Type có thể:</p>
+<pre class="highlight"><code>Compile C# source.
+Tạo một type trong phiên PowerShell.
+Cho phép PowerShell gọi unmanaged API.</code></pre>
+<p>Việc Add-Type xuất hiện trong PowerShell không mặc định là độc hại, nhưng thường được giám sát vì nó có thể mở rộng khả năng của script.</p>
+<h1>Các API thường bị lạm dụng</h1>
+<h2>LoadLibraryA/W</h2>
+<ul>
+<li>Nạp DLL vào không gian địa chỉ của tiến trình hiện tại.</li>
+</ul>
+<p>Dùng hợp pháp:</p>
+<pre class="highlight"><code>Plugin.
+Dynamic dependency.
+Optional feature.</code></pre>
+<p>Có thể bị lạm dụng:</p>
+<pre class="highlight"><code>Nạp payload DLL.
+DLL injection.
+Nạp DLL từ đường dẫn đáng ngờ.</code></pre>
+<h2>GetUserNameA/W</h2>
+<p>Lấy tên user hiện tại.<br>
+Malware có thể dùng để:</p>
+<pre class="highlight"><code>Thu thập thông tin môi trường.
+Xác định mục tiêu.
+Tạo victim ID.
+Tránh một số sandbox.</code></pre>
+<h2>GetComputerNameA/W</h2>
+<h2>GetVersionExA/W</h2>
+<h2>GetModuleFileNameA/W</h2>
+<p>Lấy đường dẫn đầy đủ của executable hoặc module.<br>
+Có thể dùng để:</p>
+<pre class="highlight"><code>Tìm vị trí chương trình hiện tại.
+Tạo persistence tương đối với đường dẫn executable.
+Sao chép chính nó.
+Kiểm tra vị trí đang chạy.</code></pre>
+<h2>GetStartupInfoA/W</h2>
+<p>Truy xuất <code>STARTUPINFO</code> của tiến trình.<br>
+Thông tin có thể bao gồm:</p>
+<pre class="highlight"><code>Desktop.
+Window station.
+Standard handles.
+Trạng thái hiển thị cửa sổ.</code></pre>
+<h2>GetModuleHandle</h2>
+<p>Lấy handle của module đã được nạp.<br>
+Ví dụ:</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">HMODULE</span><span class="w"> </span><span class="k">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetModuleHandleW</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="sa">L</span><span class="s">&quot;kernel32.dll&quot;</span>
+<span class="line-number">3</span><span class="p">);</span></code></pre>
+<p>Khác với LoadLibrary:</p>
+<pre class="highlight"><code>GetModuleHandle không nạp DLL mới.
+Nó tìm module đã có trong tiến trình.</code></pre>
+<h2>GetProcAddress</h2>
+<p>Chức năng chính của nó là tìm kiếm và trả về địa chỉ bộ nhớ của một hàm hoặc biến được xuất (exported) từ một thư viện liên kết động (Dynamic-Link Library - DLL).<br>
+Ví dụ:</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">FARPROC</span><span class="w"> </span><span class="n">proc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetProcAddress</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="k">module</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">    </span><span class="s">&quot;VirtualAlloc&quot;</span>
+<span class="line-number">4</span><span class="p">);</span></code></pre>
+<p>Malware có thể dùng để:</p>
+<pre class="highlight"><code>Ẩn import tĩnh.
+Resolve API động.
+Giảm dấu hiệu trong Import Table.
+Chọn API ở runtime.</code></pre>
+<h2>VirtualProtect</h2>
+<p>Thay đổi quyền bảo vệ của vùng bộ nhớ.<br>
+Ví dụ quyền:</p>
+<pre class="highlight"><code>PAGE_READONLY
+PAGE_READWRITE
+PAGE_EXECUTE_READ
+PAGE_EXECUTE_READWRITE</code></pre>
+<p>Dùng hợp pháp:</p>
+<pre class="highlight"><code>JIT compiler.
+Runtime.
+Debugger.
+Hot patching.
+Game engine.</code></pre>
+<p>Có thể bị lạm dụng để biến vùng dữ liệu thành vùng executable.</p>
+<p>Một chuỗi đáng chú ý:</p>
+<pre class="highlight"><code>WRITE
+  -&gt;
+VirtualProtect
+  -&gt;
+EXECUTE</code></pre>
+<h1>Phân tích C# : keylogger</h1>
+<p>Luồng hoạt động:</p>
+<ul>
+<li>Bước 1: Lấy thông tin tiến trình/module hiện tại.</li>
+<li>Bước 2: Đăng ký low-level keyboard hook bằng<br>
+SetWindowsHookEx.</li>
+<li>Bước 3: Duy trì message loop để nhận sự kiện.</li>
+<li>Bước 4: Gỡ hook bằng UnhookWindowsHookEx khi thoát.</li>
+</ul>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span><span class="w">    </span><span class="n">_hookID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SetHook</span><span class="p">(</span><span class="n">_proc</span><span class="p">);</span>
+<span class="line-number">4</span><span class="w">    </span><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span>
+<span class="line-number">5</span><span class="w">    </span><span class="n">UnhookWindowsHookEx</span><span class="p">(</span><span class="n">_hookID</span><span class="p">);</span>
+<span class="line-number">6</span><span class="w">    </span><span class="n">Application</span><span class="p">.</span><span class="n">Exit</span><span class="p">();</span>
+<span class="line-number">7</span><span class="p">}</span></code></pre>
+<p>Trình tự :</p>
+<pre class="highlight"><code>1. SetHook(_proc)
+2. Đăng ký callback xử lý sự kiện bàn phím
+3. Application.Run() duy trì message loop
+4. Windows gọi callback khi có keyboard event
+5. Khi thoát, UnhookWindowsHookEx tháo hook</code></pre>
+<h2>SetHook</h2>
+<div class="code-label">Cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="k">private</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">IntPtr</span><span class="w"> </span><span class="nf">SetHook</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="n">LowLevelKeyboardProc</span><span class="w"> </span><span class="n">proc</span>
+<span class="line-number">3</span><span class="p">)</span>
+<span class="line-number">4</span><span class="p">{</span>
+<span class="line-number">5</span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="p">(</span>
+<span class="line-number">6</span><span class="w">        </span><span class="n">Process</span><span class="w"> </span><span class="n">curProcess</span><span class="w"> </span><span class="o">=</span>
+<span class="line-number">7</span><span class="w">            </span><span class="n">Process</span><span class="p">.</span><span class="n">GetCurrentProcess</span><span class="p">()</span>
+<span class="line-number">8</span><span class="w">    </span><span class="p">)</span>
+<span class="line-number">9</span><span class="w">    </span><span class="p">{</span>
+<span class="line-number">10</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">SetWindowsHookEx</span><span class="p">(</span>
+<span class="line-number">11</span><span class="w">            </span><span class="n">WHKEYBOARDLL</span><span class="p">,</span>
+<span class="line-number">12</span><span class="w">            </span><span class="n">proc</span><span class="p">,</span>
+<span class="line-number">13</span><span class="w">            </span><span class="n">GetModuleHandle</span><span class="p">(</span>
+<span class="line-number">14</span><span class="w">                </span><span class="n">curProcess</span><span class="p">.</span><span class="n">ProcessName</span>
+<span class="line-number">15</span><span class="w">            </span><span class="p">),</span>
+<span class="line-number">16</span><span class="w">            </span><span class="mi">0</span>
+<span class="line-number">17</span><span class="w">        </span><span class="p">);</span>
+<span class="line-number">18</span><span class="w">    </span><span class="p">}</span>
+<span class="line-number">19</span><span class="p">}</span></code></pre>
+<ul>
+<li><code>Process.GetCurrentProcess()</code> : Đây là hàm <code>.NET</code> lấy object đại diện cho tiến trình hiện tại.</li>
+<li><code>GetModuleHandle(...)</code>: Lấy handle tới module đã nạp.Module handle được truyền cho <code>SetWindowsHookEx</code>.</li>
+<li><code>SetWindowsHookEx</code> : Cài hook vào hook chain.<br>
+Các tham số:</li>
+</ul>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">HHOOK</span><span class="w"> </span><span class="nf">SetWindowsHookExW</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="kt">int</span><span class="w">       </span><span class="n">idHook</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">    </span><span class="n">HOOKPROC</span><span class="w">  </span><span class="n">lpfn</span><span class="p">,</span>
+<span class="line-number">4</span><span class="w">    </span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hmod</span><span class="p">,</span>
+<span class="line-number">5</span><span class="w">    </span><span class="n">DWORD</span><span class="w">     </span><span class="n">dwThreadId</span>
+<span class="line-number">6</span><span class="p">);</span></code></pre>
+<p>Trong đó:</p>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idHook</code></td>
+<td><code>WH_KEYBOARD_LL</code>, tức 13</td>
+</tr>
+<tr>
+<td><code>lpfn</code></td>
+<td>Callback <code>_proc</code></td>
+</tr>
+<tr>
+<td><code>hmod</code></td>
+<td>Module chứa callback</td>
+</tr>
+<tr>
+<td><code>dwThreadId</code></td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>dwThreadId = 0 nghĩa là hook không giới hạn ở một thread cụ thể theo cách dùng trong trường hợp global low-level hook.</p>
+<ul>
+<li><code>UnhookWindowsHookEx</code> :Gỡ hook khi chương trình kết thúc.<br>
+Điều này giúp:</li>
+</ul>
+<pre class="highlight"><code>Giải phóng tài nguyên.
+Tránh callback còn tồn tại.
+Kết thúc chương trình sạch hơn.</code></pre>
+<h2>Shellcode Launcher</h2>
+<p>Chương trình thực thi mã độc nạp các đoạn mã vào bộ nhớ nội tại và tiến hành kích hoạt luồng để chạy mã độc lập:</p>
+<ul>
+<li><code>VirtualAlloc</code>: Cấp phát một vùng bộ nhớ trống với đặc quyền thực thi - đọc - ghi (PAGE_EXECUTE_READWRITE).</li>
+<li>Hàm ngoại vi (như Marshal.Copy): Ghi dữ liệu dạng byte của shellcode vào không gian bộ nhớ vừa cấp phát.</li>
+<li><code>CreateThread</code>: Khởi tạo một luồng xử lý mới tại địa chỉ con trỏ của vùng nhớ đã chứa shellcode.</li>
+<li><code>WaitForSingleObject</code>: Giữ tiến trình cha duy trì thời gian thực thi cho đến khi tín hiệu báo hiệu luồng đã hoàn tất.</li>
+</ul>
+<h3>Chuỗi hoạt động</h3>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">UInt32</span><span class="w"> </span><span class="n">funcAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VirtualAlloc</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">    </span><span class="p">(</span><span class="n">UInt32</span><span class="p">)</span><span class="n">shellcode</span><span class="p">.</span><span class="n">Length</span><span class="p">,</span>
+<span class="line-number">4</span><span class="w">    </span><span class="n">MEM_COMMIT</span><span class="p">,</span>
+<span class="line-number">5</span><span class="w">    </span><span class="n">PAGE_EXECUTE_READWRITE</span>
+<span class="line-number">6</span><span class="p">);</span></code></pre>
+<p>Bước này cấp phát vùng nhớ:</p>
+<pre class="highlight"><code>Kích thước bằng độ dài shellcode.
+Trạng thái committed.
+Quyền đọc, ghi và thực thi.</code></pre>
+<p>Kết quả sẽ trả về địa chỉ vùng nhớ mới.</p>
+<pre class="highlight"><code>Marshal.Copy(
+    shellcode,
+    0,
+    (IntPtr)funcAddr,
+    shellcode.Length
+);</code></pre>
+<p>Bước này sao chép byte từ managed array: <code>shellcode[]</code> sang vùng bộ nhớ unmanaged tại <code>funcAddr</code>.</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">hThread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateThread</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="line-number">3</span><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="line-number">4</span><span class="w">    </span><span class="n">funcAddr</span><span class="p">,</span>
+<span class="line-number">5</span><span class="w">    </span><span class="n">pinfo</span><span class="p">,</span>
+<span class="line-number">6</span><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="line-number">7</span><span class="w">    </span><span class="n">ref</span><span class="w"> </span><span class="n">threadId</span>
+<span class="line-number">8</span><span class="p">);</span></code></pre>
+<ul>
+<li><code>CreateThread</code> tạo thread mới, Địa chỉ bắt đầu thread được đặt thành: <code>funcAddr</code>.<br>
+Vì <code>funcAddr</code> chứa <code>shellcode</code>, thread bắt đầu thực thi các byte ở đó.</li>
+</ul>
+<pre class="highlight"><code>WaitForSingleObject(
+    hThread,
+    0xFFFFFFFF # infinite
+);</code></pre>
+<p>Thread chính chờ cho tới khi thread shellcode kết thúc.<br>
+Trình tự:</p>
+<pre class="highlight"><code>shellcode byte array
+        |
+        v
+VirtualAlloc
+cấp phát vùng nhớ RWX
+        |
+        v
+Marshal.Copy
+chép shellcode vào vùng nhớ
+        |
+        v
+CreateThread
+đặt entry point = địa chỉ shellcode
+        |
+        v
+CPU thực thi shellcode
+        |
+        v
+WaitForSingleObject
+chờ thread kết thúc</code></pre>
+</body></html>

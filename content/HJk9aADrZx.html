@@ -1,0 +1,1107 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>CTFlearn</title><style>:root{--article-font:'Segoe UI',Arial,sans-serif;--code-font:'Cascadia Code',Consolas,'Liberation Mono',monospace;--article-size:16px;--ink:#30263e;--accent:#5424ac}
+*{box-sizing:border-box}body{font-family:var(--article-font);font-size:var(--article-size);line-height:1.75;color:var(--ink);background:#fffaff;max-width:980px;margin:22px auto;padding:0 24px;overflow-wrap:break-word}h1,h2,h3,h4{font-family:var(--article-font);line-height:1.35;color:var(--accent);margin:1.35em 0 .55em}h1{font-size:1.85em;border-bottom:1px solid #d7c2e9;padding-bottom:.35em}h2{font-size:1.4em}h3{font-size:1.15em}p{margin:.75em 0}a{color:var(--accent)}img{max-width:100%;height:auto;vertical-align:middle}pre{font-family:var(--code-font);font-size:13px;line-height:1.65;background:#242031;color:#f4eafc;padding:14px 16px;border:1px solid #bfa6e0;border-left:3px solid #8254d0;overflow:auto;white-space:pre;overflow-wrap:normal;tab-size:4}code{font-family:var(--code-font);font-size:.9em}pre code{font-size:inherit;white-space:pre}p code,li code,td code{background:#eee2f7;color:#512a86;padding:.12em .25em;overflow-wrap:anywhere} .code-label{font:12px var(--code-font);color:#6b5095;margin-bottom:-.55em} .line-number{display:inline-block;min-width:3.5em;text-align:right;padding-right:1.2em;color:#a599bf;user-select:none}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}td,th{border:1px solid #c8aedc;padding:7px 10px;text-align:left}th{background:#efddf4}blockquote{border-left:3px solid #bca1e8;padding:3px 14px;background:#f6ecfa;margin-left:0}hr{border:0;border-top:1px solid #d7c2e9}mark{background:#f8efa5} @media(max-width:600px){body{padding:0 12px;font-size:15px}}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #49483e }
+.highlight { background: #272822; color: #F8F8F2 }
+.highlight .c { color: #959077 } /* Comment */
+.highlight .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.highlight .esc { color: #F8F8F2 } /* Escape */
+.highlight .g { color: #F8F8F2 } /* Generic */
+.highlight .k { color: #66D9EF } /* Keyword */
+.highlight .l { color: #AE81FF } /* Literal */
+.highlight .n { color: #F8F8F2 } /* Name */
+.highlight .o { color: #FF4689 } /* Operator */
+.highlight .x { color: #F8F8F2 } /* Other */
+.highlight .p { color: #F8F8F2 } /* Punctuation */
+.highlight .ch { color: #959077 } /* Comment.Hashbang */
+.highlight .cm { color: #959077 } /* Comment.Multiline */
+.highlight .cp { color: #959077 } /* Comment.Preproc */
+.highlight .cpf { color: #959077 } /* Comment.PreprocFile */
+.highlight .c1 { color: #959077 } /* Comment.Single */
+.highlight .cs { color: #959077 } /* Comment.Special */
+.highlight .gd { color: #FF4689 } /* Generic.Deleted */
+.highlight .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F8F8F2 } /* Generic.Error */
+.highlight .gh { color: #F8F8F2 } /* Generic.Heading */
+.highlight .gi { color: #A6E22E } /* Generic.Inserted */
+.highlight .go { color: #66D9EF } /* Generic.Output */
+.highlight .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #959077 } /* Generic.Subheading */
+.highlight .gt { color: #F8F8F2 } /* Generic.Traceback */
+.highlight .kc { color: #66D9EF } /* Keyword.Constant */
+.highlight .kd { color: #66D9EF } /* Keyword.Declaration */
+.highlight .kn { color: #FF4689 } /* Keyword.Namespace */
+.highlight .kp { color: #66D9EF } /* Keyword.Pseudo */
+.highlight .kr { color: #66D9EF } /* Keyword.Reserved */
+.highlight .kt { color: #66D9EF } /* Keyword.Type */
+.highlight .ld { color: #E6DB74 } /* Literal.Date */
+.highlight .m { color: #AE81FF } /* Literal.Number */
+.highlight .s { color: #E6DB74 } /* Literal.String */
+.highlight .na { color: #A6E22E } /* Name.Attribute */
+.highlight .nb { color: #F8F8F2 } /* Name.Builtin */
+.highlight .nc { color: #A6E22E } /* Name.Class */
+.highlight .no { color: #66D9EF } /* Name.Constant */
+.highlight .nd { color: #A6E22E } /* Name.Decorator */
+.highlight .ni { color: #F8F8F2 } /* Name.Entity */
+.highlight .ne { color: #A6E22E } /* Name.Exception */
+.highlight .nf { color: #A6E22E } /* Name.Function */
+.highlight .nl { color: #F8F8F2 } /* Name.Label */
+.highlight .nn { color: #F8F8F2 } /* Name.Namespace */
+.highlight .nx { color: #A6E22E } /* Name.Other */
+.highlight .py { color: #F8F8F2 } /* Name.Property */
+.highlight .nt { color: #FF4689 } /* Name.Tag */
+.highlight .nv { color: #F8F8F2 } /* Name.Variable */
+.highlight .ow { color: #FF4689 } /* Operator.Word */
+.highlight .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.highlight .w { color: #F8F8F2 } /* Text.Whitespace */
+.highlight .mb { color: #AE81FF } /* Literal.Number.Bin */
+.highlight .mf { color: #AE81FF } /* Literal.Number.Float */
+.highlight .mh { color: #AE81FF } /* Literal.Number.Hex */
+.highlight .mi { color: #AE81FF } /* Literal.Number.Integer */
+.highlight .mo { color: #AE81FF } /* Literal.Number.Oct */
+.highlight .sa { color: #E6DB74 } /* Literal.String.Affix */
+.highlight .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.highlight .sc { color: #E6DB74 } /* Literal.String.Char */
+.highlight .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.highlight .sd { color: #E6DB74 } /* Literal.String.Doc */
+.highlight .s2 { color: #E6DB74 } /* Literal.String.Double */
+.highlight .se { color: #AE81FF } /* Literal.String.Escape */
+.highlight .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.highlight .si { color: #E6DB74 } /* Literal.String.Interpol */
+.highlight .sx { color: #E6DB74 } /* Literal.String.Other */
+.highlight .sr { color: #E6DB74 } /* Literal.String.Regex */
+.highlight .s1 { color: #E6DB74 } /* Literal.String.Single */
+.highlight .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.highlight .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #A6E22E } /* Name.Function.Magic */
+.highlight .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.highlight .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.highlight .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.highlight .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.highlight .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style></head><body><h1>CTFlearn</h1>
+<h2>1.Reykjavik</h2>
+<p><img src="https://hackmd.io/_uploads/HyrFCADBZl.png" alt="image"></p>
+<ul>
+<li>1 bài check flag</li>
+<li>Mở ida lên xem mã giả như nào :</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="nb">int</span> <span class="n">__fastcall</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">**</span><span class="n">envp</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span>  <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">v3</span><span class="p">;</span> <span class="o">//</span> <span class="n">rbp</span>
+<span class="line-number">4</span>  <span class="nb">int</span> <span class="n">v4</span><span class="p">;</span> <span class="o">//</span> <span class="n">r12d</span>
+<span class="line-number">5</span>  <span class="n">_QWORD</span> <span class="n">v6</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span> <span class="o">//</span> <span class="p">[</span><span class="n">rsp</span><span class="o">+</span><span class="mi">0</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="n">rbp</span><span class="o">-</span><span class="mi">38</span><span class="n">h</span><span class="p">]</span> <span class="n">BYREF</span>
+<span class="line-number">6</span>  <span class="n">char</span> <span class="n">v7</span><span class="p">;</span> <span class="o">//</span> <span class="p">[</span><span class="n">rsp</span><span class="o">+</span><span class="mi">18</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="n">rbp</span><span class="o">-</span><span class="mi">20</span><span class="n">h</span><span class="p">]</span>
+<span class="line-number">7</span>  <span class="n">char</span> <span class="n">v8</span><span class="p">;</span> <span class="o">//</span> <span class="p">[</span><span class="n">rsp</span><span class="o">+</span><span class="mi">19</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="n">rbp</span><span class="o">-</span><span class="mi">1</span><span class="n">Fh</span><span class="p">]</span>
+<span class="line-number">8</span>  <span class="n">char</span> <span class="n">v9</span><span class="p">;</span> <span class="o">//</span> <span class="p">[</span><span class="n">rsp</span><span class="o">+</span><span class="mi">1</span><span class="n">Ah</span><span class="p">]</span> <span class="p">[</span><span class="n">rbp</span><span class="o">-</span><span class="mi">1</span><span class="n">Eh</span><span class="p">]</span>
+<span class="line-number">9</span>  <span class="n">char</span> <span class="n">v10</span><span class="p">;</span> <span class="o">//</span> <span class="p">[</span><span class="n">rsp</span><span class="o">+</span><span class="mi">1</span><span class="n">Bh</span><span class="p">]</span> <span class="p">[</span><span class="n">rbp</span><span class="o">-</span><span class="mi">1</span><span class="n">Dh</span><span class="p">]</span>
+<span class="line-number">10</span>
+<span class="line-number">11</span>  <span class="k">if</span> <span class="p">(</span> <span class="n">argc</span> <span class="o">==</span> <span class="mi">1</span> <span class="p">)</span>
+<span class="line-number">12</span>  <span class="p">{</span>
+<span class="line-number">13</span>    <span class="n">v4</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="line-number">14</span>    <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Usage: Reykjavik CTFlearn</span><span class="si">{flag}</span><span class="s2">&quot;</span><span class="p">);</span>
+<span class="line-number">15</span>  <span class="p">}</span>
+<span class="line-number">16</span>  <span class="k">else</span>
+<span class="line-number">17</span>  <span class="p">{</span>
+<span class="line-number">18</span>    <span class="n">v3</span> <span class="o">=</span> <span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="line-number">19</span>    <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Welcome to the CTFlearn Reversing Challenge Reykjavik v2: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">v3</span><span class="p">);</span>
+<span class="line-number">20</span>    <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Compile Options: $</span><span class="si">{CMAKE_CXX_FLAGS}</span><span class="s2"> -O0 -fno-stack-protector -mno-sse</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">);</span>
+<span class="line-number">21</span>    <span class="k">if</span> <span class="p">(</span> <span class="err">!</span><span class="n">strcmp</span><span class="p">(</span><span class="n">v3</span><span class="p">,</span> <span class="s2">&quot;CTFlearn{Is_This_A_False_Flag?}&quot;</span><span class="p">)</span> <span class="p">)</span>
+<span class="line-number">22</span>    <span class="p">{</span>
+<span class="line-number">23</span>      <span class="n">v4</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+<span class="line-number">24</span>      <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;You found the false flag Dude!:&#39;</span><span class="si">%s</span><span class="s2">&#39;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;CTFlearn{Is_This_A_False_Flag?}&quot;</span><span class="p">);</span>
+<span class="line-number">25</span>    <span class="p">}</span>
+<span class="line-number">26</span>    <span class="k">else</span>
+<span class="line-number">27</span>    <span class="p">{</span>
+<span class="line-number">28</span>      <span class="n">v10</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">29</span>      <span class="n">v6</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span> <span class="o">^</span> <span class="mh">0xABABABABABABABAB</span><span class="n">LL</span><span class="p">;</span>
+<span class="line-number">30</span>      <span class="n">v6</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">qword_4020</span> <span class="o">^</span> <span class="mh">0xABABABABABABABAB</span><span class="n">LL</span><span class="p">;</span>
+<span class="line-number">31</span>      <span class="n">v6</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">qword_4018</span> <span class="o">^</span> <span class="mh">0xABABABABABABABAB</span><span class="n">LL</span><span class="p">;</span>
+<span class="line-number">32</span>      <span class="n">v7</span> <span class="o">=</span> <span class="n">byte_4028</span> <span class="o">^</span> <span class="mh">0xAB</span><span class="p">;</span>
+<span class="line-number">33</span>      <span class="n">v8</span> <span class="o">=</span> <span class="n">byte_4029</span> <span class="o">^</span> <span class="mh">0xAB</span><span class="p">;</span>
+<span class="line-number">34</span>      <span class="n">v9</span> <span class="o">=</span> <span class="n">byte_402A</span> <span class="o">^</span> <span class="mh">0xAB</span><span class="p">;</span>
+<span class="line-number">35</span>      <span class="n">v4</span> <span class="o">=</span> <span class="n">strcmp</span><span class="p">((</span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="p">)</span><span class="n">v6</span><span class="p">,</span> <span class="n">v3</span><span class="p">);</span>
+<span class="line-number">36</span>      <span class="k">if</span> <span class="p">(</span> <span class="n">v4</span> <span class="p">)</span>
+<span class="line-number">37</span>      <span class="p">{</span>
+<span class="line-number">38</span>        <span class="n">v4</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="line-number">39</span>        <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Sorry Dude, &#39;</span><span class="si">%s</span><span class="s2">&#39; is not the flag :-(</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">v3</span><span class="p">);</span>
+<span class="line-number">40</span>      <span class="p">}</span>
+<span class="line-number">41</span>      <span class="k">else</span>
+<span class="line-number">42</span>      <span class="p">{</span>
+<span class="line-number">43</span>        <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Congratulations, you found the flag!!: &#39;</span><span class="si">%s</span><span class="s2">&#39;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="p">)</span><span class="n">v6</span><span class="p">);</span>
+<span class="line-number">44</span>      <span class="p">}</span>
+<span class="line-number">45</span>    <span class="p">}</span>
+<span class="line-number">46</span>  <span class="p">}</span>
+<span class="line-number">47</span>  <span class="k">return</span> <span class="n">v4</span><span class="p">;</span>
+<span class="line-number">48</span><span class="p">}</span></code></pre>
+<ul>
+<li>
+<p>Ở đây ta có thể viết script để giải được flag, nhưng trích xuất giá trị sẽ nhanh hơn.</p>
+</li>
+<li>
+<p>Nhận thấy các flag được lưu tại thanh ghi eax, em dùng sẽ đặt breakpoint đặt tại <code>test eax, eax</code><br>
+<img src="https://hackmd.io/_uploads/SJKx-e_BZl.png" alt="image"></p>
+</li>
+<li>
+<p>Do chương trình không xét độ dài chuỗi nên em để parameters là :a</p>
+</li>
+<li>
+<p>Chạy chương trình , ta có được flag sau : <code>CTFlearn{Eye_L0ve_Iceland_}</code><br>
+<img src="https://hackmd.io/_uploads/r12OZx_SWe.png" alt="image"></p>
+</li>
+</ul>
+<h1>2. Riyadh</h1>
+<p><img src="https://hackmd.io/_uploads/ryaZEx_rZg.png" alt="image"></p>
+<ul>
+<li>1 bài check flag</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="nb">int</span> <span class="n">__fastcall</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">**</span><span class="n">envp</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span>  <span class="nb">int</span> <span class="n">v3</span><span class="p">;</span> <span class="o">//</span> <span class="n">r12d</span>
+<span class="line-number">4</span>  <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">v4</span><span class="p">;</span> <span class="o">//</span> <span class="n">r13</span>
+<span class="line-number">5</span>  <span class="n">__int64</span> <span class="n">v5</span><span class="p">;</span> <span class="o">//</span> <span class="n">rbp</span>
+<span class="line-number">6</span>  <span class="n">__int64</span> <span class="n">i</span><span class="p">;</span> <span class="o">//</span> <span class="n">rax</span>
+<span class="line-number">7</span>  <span class="n">__int64</span> <span class="n">v7</span><span class="p">;</span> <span class="o">//</span> <span class="n">rdx</span>
+<span class="line-number">8</span>
+<span class="line-number">9</span>  <span class="n">v3</span> <span class="o">=</span> <span class="n">argc</span><span class="p">;</span>
+<span class="line-number">10</span>  <span class="n">memset</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">buffer</span><span class="p">));</span>
+<span class="line-number">11</span>  <span class="n">Msg1</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">12</span>  <span class="n">puts</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">13</span>  <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Compile Options: $</span><span class="si">{CMAKE_CXX_FLAGS}</span><span class="s2"> -O0 -fno-stack-protector -mno-sse&quot;</span><span class="p">);</span>
+<span class="line-number">14</span>  <span class="k">if</span> <span class="p">(</span> <span class="n">argc</span> <span class="o">==</span> <span class="mi">1</span> <span class="p">)</span>
+<span class="line-number">15</span>  <span class="p">{</span>
+<span class="line-number">16</span>    <span class="n">Msg2</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">17</span>    <span class="n">puts</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">18</span>  <span class="p">}</span>
+<span class="line-number">19</span>  <span class="k">else</span>
+<span class="line-number">20</span>  <span class="p">{</span>
+<span class="line-number">21</span>    <span class="n">CTFLearnHiddenFlag</span><span class="p">();</span>
+<span class="line-number">22</span>    <span class="n">v4</span> <span class="o">=</span> <span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="line-number">23</span>    <span class="n">Msg3</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">24</span>    <span class="k">if</span> <span class="p">(</span> <span class="err">!</span><span class="n">strcmp</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">v4</span><span class="p">)</span> <span class="p">)</span>
+<span class="line-number">25</span>    <span class="p">{</span>
+<span class="line-number">26</span>      <span class="n">v3</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+<span class="line-number">27</span>      <span class="n">Msg4</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">28</span>      <span class="n">puts</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">29</span>    <span class="p">}</span>
+<span class="line-number">30</span>    <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="n">strlen</span><span class="p">(</span><span class="n">v4</span><span class="p">)</span> <span class="o">==</span> <span class="mi">30</span> <span class="p">)</span>
+<span class="line-number">31</span>    <span class="p">{</span>
+<span class="line-number">32</span>      <span class="n">v3</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">33</span>      <span class="n">v5</span> <span class="o">=</span> <span class="n">operator</span> <span class="n">new</span><span class="p">[](</span><span class="mh">0x100</span><span class="n">u</span><span class="p">);</span>
+<span class="line-number">34</span>      <span class="n">Msg5</span><span class="p">((</span><span class="n">char</span> <span class="o">*</span><span class="p">)</span><span class="n">v5</span><span class="p">);</span>
+<span class="line-number">35</span>      <span class="k">for</span> <span class="p">(</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">!=</span> <span class="mi">30</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span> <span class="p">)</span>
+<span class="line-number">36</span>      <span class="p">{</span>
+<span class="line-number">37</span>        <span class="n">v7</span> <span class="o">=</span> <span class="o">*</span><span class="p">(</span><span class="n">_BYTE</span> <span class="o">*</span><span class="p">)(</span><span class="n">v5</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span> <span class="o">!=</span> <span class="n">v4</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="line-number">38</span>        <span class="n">v3</span> <span class="o">+=</span> <span class="n">v7</span><span class="p">;</span>
+<span class="line-number">39</span>      <span class="p">}</span>
+<span class="line-number">40</span>      <span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span> <span class="o">*</span><span class="p">)</span><span class="n">v5</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">41</span>      <span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span> <span class="o">*</span><span class="p">)(</span><span class="n">v5</span> <span class="o">+</span> <span class="mi">248</span><span class="p">)</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">42</span>      <span class="n">memset</span><span class="p">(</span>
+<span class="line-number">43</span>        <span class="p">(</span><span class="n">void</span> <span class="o">*</span><span class="p">)((</span><span class="n">v5</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFFFFFFFFFF8</span><span class="n">LL</span><span class="p">),</span>
+<span class="line-number">44</span>        <span class="mi">0</span><span class="p">,</span>
+<span class="line-number">45</span>        <span class="mi">8</span><span class="n">LL</span> <span class="o">*</span> <span class="p">(((</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">)</span><span class="n">v5</span> <span class="o">-</span> <span class="p">(((</span><span class="n">_DWORD</span><span class="p">)</span><span class="n">v5</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFF8</span><span class="p">)</span> <span class="o">+</span> <span class="mi">256</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">3</span><span class="p">));</span>
+<span class="line-number">46</span>      <span class="n">operator</span> <span class="n">delete</span><span class="p">[]((</span><span class="n">void</span> <span class="o">*</span><span class="p">)</span><span class="n">v5</span><span class="p">);</span>
+<span class="line-number">47</span>      <span class="k">if</span> <span class="p">(</span> <span class="n">v3</span> <span class="p">)</span>
+<span class="line-number">48</span>      <span class="p">{</span>
+<span class="line-number">49</span>        <span class="n">Msg6</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">50</span>        <span class="n">v3</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="line-number">51</span>        <span class="n">puts</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">52</span>      <span class="p">}</span>
+<span class="line-number">53</span>      <span class="k">else</span>
+<span class="line-number">54</span>      <span class="p">{</span>
+<span class="line-number">55</span>        <span class="n">Msg7</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">56</span>        <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">buffer</span><span class="p">,</span> <span class="n">v4</span><span class="p">);</span>
+<span class="line-number">57</span>        <span class="k">if</span> <span class="p">(</span> <span class="p">(</span><span class="n">unsigned</span> <span class="n">__int8</span><span class="p">)</span><span class="n">EnthalpyBasis</span><span class="p">(</span><span class="n">v4</span><span class="p">)</span> <span class="p">)</span>
+<span class="line-number">58</span>        <span class="p">{</span>
+<span class="line-number">59</span>          <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;All Done!&quot;</span><span class="p">);</span>
+<span class="line-number">60</span>        <span class="p">}</span>
+<span class="line-number">61</span>        <span class="k">else</span>
+<span class="line-number">62</span>        <span class="p">{</span>
+<span class="line-number">63</span>          <span class="n">v3</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="line-number">64</span>          <span class="n">Msg6</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">65</span>          <span class="n">puts</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">66</span>        <span class="p">}</span>
+<span class="line-number">67</span>      <span class="p">}</span>
+<span class="line-number">68</span>    <span class="p">}</span>
+<span class="line-number">69</span>    <span class="k">else</span>
+<span class="line-number">70</span>    <span class="p">{</span>
+<span class="line-number">71</span>      <span class="n">v3</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="line-number">72</span>      <span class="n">Msg6</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">73</span>      <span class="n">puts</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+<span class="line-number">74</span>    <span class="p">}</span>
+<span class="line-number">75</span>  <span class="p">}</span>
+<span class="line-number">76</span>  <span class="k">return</span> <span class="n">v3</span><span class="p">;</span>
+<span class="line-number">77</span><span class="p">}</span></code></pre>
+<ul>
+<li>
+<p>Chương trình cần nhập 1 tham số agrc để có thể chạy.</p>
+</li>
+<li>
+<p>Thấy chương trình khá rắc rối để phân tích tĩnh, em lại dùng cách debug.</p>
+</li>
+<li>
+<p>Chạy đến đây thì xuất hiện flag: CTFlearn{Reversing_Is_Easy}</p>
+</li>
+<li>
+<p><img src="https://hackmd.io/_uploads/SyXKOeuH-g.png" alt="image"></p>
+</li>
+<li>
+<p>Tuy nhiên đây là flag giả<br>
+<img src="https://hackmd.io/_uploads/SJU6dxdrbx.png" alt="image"></p>
+</li>
+<li>
+<p>Tiếp tục debug và sửa cờ ZF<br>
+Đến đây ta có flag khác: <code>CTFlearn{Masmak_Fortress_1865}</code><br>
+<img src="https://hackmd.io/_uploads/BJqrFgdHZx.png" alt="image"></p>
+</li>
+</ul>
+<p><img src="https://hackmd.io/_uploads/BJ-_Fx_r-x.png" alt="image"></p>
+<ul>
+<li>Vậy là flag đúng.</li>
+</ul>
+<h1>3.Rangoon</h1>
+<ul>
+<li>1 bài check flag <img src="https://hackmd.io/_uploads/B1Q0FxdH-x.png" alt="image"></li>
+<li>Mở ida f5, ta có mả giả như sau</li>
+</ul>
+<pre class="highlight"><code>{
+  int v3; // r13d
+  const char *v4; // r14
+  size_t v5; // rax
+  __int64 v6; // r15
+  __int64 v7; // rdx
+  _BOOL4 v8; // r13d
+  char *v9; // rdi
+  __int64 v10; // r12
+  __int64 v11; // rax
+  __int64 v12; // rax
+  __int64 v13; // rax
+  __int64 v14; // rax
+  __int64 v15; // rax
+  clock_t v16; // rax
+  clock_t v18; // [rsp+8h] [rbp-40h]
+
+  v3 = argc;
+  v18 = clock();
+  FillInStrings();
+  memset(buffer, 0, 0x100u);
+  __printf_chk(1, &quot;%s\n\n&quot;, WelcomeMsg);
+  puts(&quot;Compile Options: ${CMAKE_CXX_FLAGS} -O0 -fno-stack-protector -mno-sse&quot;);
+  if ( argc == 1 )
+  {
+    __printf_chk(1, &quot;%s\n\n&quot;, UsageMsg);
+  }
+  else
+  {
+    v4 = argv[1];
+    if ( !memcmp(v4, &quot;CTFlearn{&quot;, 9u) )
+    {
+      v5 = strlen(v4);
+      v6 = 3 * (unsigned int)(v5 == 28) + 9;
+      if ( v4[v5 - 1] == 125 )
+      {
+        v7 = (unsigned int)(v4[17] == 95) + 2;
+        v8 = v4[22] == 95;
+        v9 = &amp;buffer[strlen(buffer)];
+        *(_QWORD *)v9 = 0x6E7261656C465443LL;
+        v10 = strings;
+        v9 += 9;
+        *(_WORD *)(v9 - 1) = 123;
+        v11 = __stpcpy_chk(v9, *(_QWORD *)(v10 + 8 * v7), (char *)&amp;strings - v9);
+        v12 = __memcpy_chk(v11, &quot;_&quot;, 2, (char *)&amp;strings - v11);
+        v13 = __stpcpy_chk(v12 + 1, *(_QWORD *)(v10 + 8LL * (unsigned int)(5 * v8 + 3)), (char *)&amp;unk_41DF - v12);
+        v14 = __memcpy_chk(v13, &quot;_&quot;, 2, (char *)&amp;strings - v13);
+        v15 = __stpcpy_chk(v14 + 1, *(_QWORD *)(v10 + 8 * v6), (char *)&amp;unk_41DF - v14);
+        if ( __memcpy_chk(v15, &quot;}&quot;, 2, (char *)&amp;strings - v15) + 1LL - (_QWORD)buffer == 28 )
+        {
+          v3 = strcmp(v4, buffer);
+          if ( v3 )
+          {
+            v3 = 5;
+            __printf_chk(1, &quot;%s\n\n&quot;, WrongFlagMsg);
+          }
+          else
+          {
+            __printf_chk(1, &quot;%s %s\n\n&quot;, CongratsMsg, v4);
+            v16 = clock();
+            __printf_chk(1, &quot;Elapsed time in clock ticks: %ld\n&quot;, v16 - v18);
+            __printf_chk(1, &quot;%s\n\n&quot;, AllDoneMsg);
+          }
+        }
+        else
+        {
+          v3 = 3;
+          __printf_chk(1, &quot;%s\n\n&quot;, WrongFlagMsg);
+        }
+      }
+      else
+      {
+        v3 = 4;
+        __printf_chk(1, &quot;%s\n\n&quot;, WrongFlagMsg);
+      }
+    }
+    else
+    {
+      v3 = 2;
+      __printf_chk(1, &quot;%s\n\n&quot;, WrongFlagMsg);
+    }
+  }
+  return v3;
+}</code></pre>
+<p>Thử debug như 2 bài trên thì ta có 1 flag giả <code>CTFlearn{Prince_Princess_Thaketa}</code> , em đành phân tích kĩ đoạn code trên.<br>
+Nhìn vào đoạn sau ta thấy flag có độ dài 28, với đoạn đầu là <code>CTFlearn{</code> với vị trí thứ 17 và 22 là <code>_</code> , vị trí cuối là <code>}</code></p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">v5</span> <span class="o">=</span> <span class="n">strlen</span><span class="p">(</span><span class="nb">input</span><span class="p">);</span>
+<span class="line-number">2</span>      <span class="n">v6</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">(</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">)(</span><span class="n">v5</span> <span class="o">==</span> <span class="mi">28</span><span class="p">)</span> <span class="o">+</span> <span class="mi">9</span><span class="p">;</span>
+<span class="line-number">3</span>      <span class="k">if</span> <span class="p">(</span> <span class="nb">input</span><span class="p">[</span><span class="n">v5</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;}&#39;</span> <span class="p">)</span>
+<span class="line-number">4</span>      <span class="p">{</span>
+<span class="line-number">5</span>        <span class="n">v7</span> <span class="o">=</span> <span class="p">(</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">)(</span><span class="nb">input</span><span class="p">[</span><span class="mi">17</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;_&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="p">;</span>
+<span class="line-number">6</span>        <span class="n">v8</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[</span><span class="mi">22</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;_&#39;</span></code></pre>
+<p>Flag sẽ có định dạng sau : CTFlearn{aaaaaa_aaaa_aaaa}</p>
+<ul>
+<li>Với định dạng flag trên ta tính được v7 = 3;  v8 = 1</li>
+<li>Ta có:</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">v10</span> <span class="o">=</span> <span class="n">strings</span> </code></pre>
+<p>Hàm <code>strings</code></p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">_QWORD</span> <span class="o">*</span><span class="n">__fastcall</span> <span class="n">FillInStrings</span><span class="p">()</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span>  <span class="n">_QWORD</span> <span class="o">*</span><span class="n">result</span><span class="p">;</span> <span class="o">//</span> <span class="n">rax</span>
+<span class="line-number">4</span>
+<span class="line-number">5</span>  <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">_QWORD</span> <span class="o">*</span><span class="p">)</span><span class="n">operator</span> <span class="n">new</span><span class="p">[](</span><span class="mh">0x80</span><span class="n">u</span><span class="p">);</span>
+<span class="line-number">6</span>  <span class="n">strings</span> <span class="o">=</span> <span class="p">(</span><span class="n">__int64</span><span class="p">)</span><span class="n">result</span><span class="p">;</span>
+<span class="line-number">7</span>  <span class="o">*</span><span class="n">result</span> <span class="o">=</span> <span class="n">s0</span><span class="p">;</span>
+<span class="line-number">8</span>  <span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">s1</span><span class="p">;</span>
+<span class="line-number">9</span>  <span class="n">result</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">s2</span><span class="p">;</span>
+<span class="line-number">10</span>  <span class="n">result</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">s3</span><span class="p">;</span>
+<span class="line-number">11</span>  <span class="n">result</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="n">s4</span><span class="p">;</span>
+<span class="line-number">12</span>  <span class="n">result</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="n">s5</span><span class="p">;</span>
+<span class="line-number">13</span>  <span class="n">result</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="n">s6</span><span class="p">;</span>
+<span class="line-number">14</span>  <span class="n">result</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">=</span> <span class="n">s7</span><span class="p">;</span>
+<span class="line-number">15</span>  <span class="n">result</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">=</span> <span class="n">s8</span><span class="p">;</span>
+<span class="line-number">16</span>  <span class="n">result</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">=</span> <span class="n">s9</span><span class="p">;</span>
+<span class="line-number">17</span>  <span class="n">result</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="n">s10</span><span class="p">;</span>
+<span class="line-number">18</span>  <span class="n">result</span><span class="p">[</span><span class="mi">11</span><span class="p">]</span> <span class="o">=</span> <span class="n">s11</span><span class="p">;</span>
+<span class="line-number">19</span>  <span class="n">result</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span> <span class="o">=</span> <span class="n">s12</span><span class="p">;</span>
+<span class="line-number">20</span>  <span class="n">result</span><span class="p">[</span><span class="mi">13</span><span class="p">]</span> <span class="o">=</span> <span class="n">s13</span><span class="p">;</span>
+<span class="line-number">21</span>  <span class="n">result</span><span class="p">[</span><span class="mi">14</span><span class="p">]</span> <span class="o">=</span> <span class="n">s14</span><span class="p">;</span>
+<span class="line-number">22</span>  <span class="n">result</span><span class="p">[</span><span class="mi">15</span><span class="p">]</span> <span class="o">=</span> <span class="n">s15</span><span class="p">;</span>
+<span class="line-number">23</span>  <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+<span class="line-number">24</span><span class="p">}</span></code></pre>
+<p>như vậy v10 là 1 con trỏ trỏ đến hàm strings<br>
+Ta có :</p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span> <span class="n">v11</span> <span class="o">=</span> <span class="n">__stpcpy_chk</span><span class="p">(</span><span class="n">v9</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span> <span class="o">*</span><span class="p">)(</span><span class="n">v10</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">v7</span><span class="p">),</span> <span class="p">(</span><span class="n">char</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">strings</span> <span class="o">-</span> <span class="n">v9</span><span class="p">);</span></code></pre>
+<p>vậy nên <code>v10[v7] = v10[3] = s[3] = Princess </code></p>
+<p>Tiếp tục ta được <code>v10[8] = s[8] = Maha</code></p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span> <span class="o">*</span><span class="p">)(</span><span class="n">v10</span> <span class="o">+</span> <span class="mi">8</span><span class="n">LL</span> <span class="o">*</span> <span class="p">(</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">)(</span><span class="mi">5</span> <span class="o">*</span> <span class="n">v8</span> <span class="o">+</span> <span class="mi">3</span><span class="p">))</span></code></pre>
+<ul>
+<li>trong danh sách chữ còn mỗi Devi là có 4 chữ <img src="https://hackmd.io/_uploads/SkQUrmFr-x.png" alt="image"></li>
+<li>Suy ra ta có flag sau <code>CTFlearn{Princess_Maha_Devi}</code></li>
+<li><img src="https://hackmd.io/_uploads/BJBsBQKBbl.png" alt="image"></li>
+</ul>
+<h1>4.Ramada</h1>
+<ul>
+<li>Tương tự 3 bài trên ta có</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="nb">int</span> <span class="n">__fastcall</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">**</span><span class="n">envp</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span>  <span class="n">__pid_t</span> <span class="n">v3</span><span class="p">;</span> <span class="o">//</span> <span class="n">r13d</span>
+<span class="line-number">4</span>  <span class="n">__pid_t</span> <span class="n">v4</span><span class="p">;</span> <span class="o">//</span> <span class="n">r12d</span>
+<span class="line-number">5</span>  <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="nb">input</span><span class="p">;</span> <span class="o">//</span> <span class="n">rbp</span>
+<span class="line-number">6</span>  <span class="nb">bool</span> <span class="n">v6</span><span class="p">;</span> <span class="o">//</span> <span class="n">zf</span>
+<span class="line-number">7</span>  <span class="nb">int</span> <span class="n">v7</span><span class="p">;</span> <span class="o">//</span> <span class="n">r12d</span>
+<span class="line-number">8</span>  <span class="n">size_t</span> <span class="n">v8</span><span class="p">;</span> <span class="o">//</span> <span class="n">rax</span>
+<span class="line-number">9</span>  <span class="n">__int64</span> <span class="n">v9</span><span class="p">;</span> <span class="o">//</span> <span class="n">rcx</span>
+<span class="line-number">10</span>  <span class="n">char</span> <span class="o">*</span><span class="n">v10</span><span class="p">;</span> <span class="o">//</span> <span class="n">rdi</span>
+<span class="line-number">11</span>  <span class="n">char</span> <span class="n">v12</span><span class="p">[</span><span class="mi">104</span><span class="p">];</span> <span class="o">//</span> <span class="p">[</span><span class="n">rsp</span><span class="o">+</span><span class="mi">0</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="n">rbp</span><span class="o">-</span><span class="mi">68</span><span class="n">h</span><span class="p">]</span> <span class="n">BYREF</span>
+<span class="line-number">12</span>
+<span class="line-number">13</span>  <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Welcome to the CTFLearn Ramada Reversing Challenge!&quot;</span><span class="p">);</span>
+<span class="line-number">14</span>  <span class="n">v3</span> <span class="o">=</span> <span class="n">getpid</span><span class="p">();</span>
+<span class="line-number">15</span>  <span class="n">v4</span> <span class="o">=</span> <span class="n">getppid</span><span class="p">();</span>
+<span class="line-number">16</span>  <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">pid : </span><span class="si">%10d</span><span class="s2"> 0x</span><span class="si">%08x</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">v3</span><span class="p">,</span> <span class="n">v3</span><span class="p">);</span>
+<span class="line-number">17</span>  <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">ppid: </span><span class="si">%10d</span><span class="s2"> 0x</span><span class="si">%08x</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">v4</span><span class="p">,</span> <span class="n">v4</span><span class="p">);</span>
+<span class="line-number">18</span>  <span class="k">if</span> <span class="p">(</span> <span class="n">argc</span> <span class="o">==</span> <span class="mi">1</span> <span class="p">)</span>
+<span class="line-number">19</span>  <span class="p">{</span>
+<span class="line-number">20</span>    <span class="n">v7</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="line-number">21</span>    <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Usage: Ramada CTFlearn</span><span class="si">{kernel}</span><span class="s2">&quot;</span><span class="p">);</span>
+<span class="line-number">22</span>  <span class="p">}</span>
+<span class="line-number">23</span>  <span class="k">else</span>
+<span class="line-number">24</span>  <span class="p">{</span>
+<span class="line-number">25</span>    <span class="nb">input</span> <span class="o">=</span> <span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="line-number">26</span>    <span class="n">v6</span> <span class="o">=</span> <span class="n">memcmp</span><span class="p">(</span><span class="s2">&quot;CTFlearn{&quot;</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="mi">9</span><span class="n">u</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">27</span>    <span class="n">v7</span> <span class="o">=</span> <span class="err">!</span><span class="n">v6</span><span class="p">;</span>
+<span class="line-number">28</span>    <span class="k">if</span> <span class="p">(</span> <span class="n">v6</span> <span class="p">)</span>
+<span class="line-number">29</span>    <span class="p">{</span>
+<span class="line-number">30</span>      <span class="n">v8</span> <span class="o">=</span> <span class="n">strlen</span><span class="p">(</span><span class="nb">input</span><span class="p">);</span>
+<span class="line-number">31</span>      <span class="k">if</span> <span class="p">(</span> <span class="nb">input</span><span class="p">[</span><span class="n">v8</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">125</span> <span class="p">)</span>
+<span class="line-number">32</span>      <span class="p">{</span>
+<span class="line-number">33</span>        <span class="k">if</span> <span class="p">(</span> <span class="n">v8</span> <span class="o">==</span> <span class="mi">31</span> <span class="p">)</span>
+<span class="line-number">34</span>        <span class="p">{</span>
+<span class="line-number">35</span>          <span class="n">InitData</span><span class="p">();</span>
+<span class="line-number">36</span>          <span class="n">v9</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span>
+<span class="line-number">37</span>          <span class="n">v10</span> <span class="o">=</span> <span class="n">v12</span><span class="p">;</span>
+<span class="line-number">38</span>          <span class="k">while</span> <span class="p">(</span> <span class="n">v9</span> <span class="p">)</span>
+<span class="line-number">39</span>          <span class="p">{</span>
+<span class="line-number">40</span>            <span class="o">*</span><span class="p">(</span><span class="n">_DWORD</span> <span class="o">*</span><span class="p">)</span><span class="n">v10</span> <span class="o">=</span> <span class="n">v7</span><span class="p">;</span>
+<span class="line-number">41</span>            <span class="n">v10</span> <span class="o">+=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="line-number">42</span>            <span class="o">--</span><span class="n">v9</span><span class="p">;</span>
+<span class="line-number">43</span>          <span class="p">}</span>
+<span class="line-number">44</span>          <span class="n">strncpy</span><span class="p">(</span><span class="n">v12</span><span class="p">,</span> <span class="nb">input</span> <span class="o">+</span> <span class="mi">9</span><span class="p">,</span> <span class="mh">0x15</span><span class="n">u</span><span class="p">);</span>
+<span class="line-number">45</span>          <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Your Flag Kernel: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">v12</span><span class="p">);</span>
+<span class="line-number">46</span>          <span class="k">if</span> <span class="p">(</span> <span class="err">!</span><span class="p">(</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">)</span><span class="n">CheckFlag</span><span class="p">(</span><span class="n">v12</span><span class="p">)</span> <span class="p">)</span>
+<span class="line-number">47</span>            <span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Woot Woot! You found the flag! </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">input</span><span class="p">);</span>
+<span class="line-number">48</span>          <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;All Done Ramada!&quot;</span><span class="p">);</span>
+<span class="line-number">49</span>        <span class="p">}</span>
+<span class="line-number">50</span>        <span class="k">else</span>
+<span class="line-number">51</span>        <span class="p">{</span>
+<span class="line-number">52</span>          <span class="n">v7</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="line-number">53</span>          <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Your flag is the wrong length dude!&quot;</span><span class="p">);</span>
+<span class="line-number">54</span>        <span class="p">}</span>
+<span class="line-number">55</span>      <span class="p">}</span>
+<span class="line-number">56</span>      <span class="k">else</span>
+<span class="line-number">57</span>      <span class="p">{</span>
+<span class="line-number">58</span>        <span class="n">v7</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="line-number">59</span>        <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Error: Your flag must end with &#39;}&#39;&quot;</span><span class="p">);</span>
+<span class="line-number">60</span>      <span class="p">}</span>
+<span class="line-number">61</span>    <span class="p">}</span>
+<span class="line-number">62</span>    <span class="k">else</span>
+<span class="line-number">63</span>    <span class="p">{</span>
+<span class="line-number">64</span>      <span class="n">v7</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+<span class="line-number">65</span>      <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;Error: Your flag must start with CTFlearn{&quot;</span><span class="p">);</span>
+<span class="line-number">66</span>    <span class="p">}</span>
+<span class="line-number">67</span>  <span class="p">}</span>
+<span class="line-number">68</span>  <span class="k">return</span> <span class="n">v7</span><span class="p">;</span>
+<span class="line-number">69</span><span class="p">}</span></code></pre>
+<p>Có hàm CheckFlag đáng ngờ, ta xem thử:</p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">__int64</span> <span class="n">__fastcall</span> <span class="n">CheckFlag</span><span class="p">(</span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">a1</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span>  <span class="n">__int64</span> <span class="n">i</span><span class="p">;</span> <span class="o">//</span> <span class="n">rax</span>
+<span class="line-number">4</span>
+<span class="line-number">5</span>  <span class="k">for</span> <span class="p">(</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">!=</span> <span class="mi">21</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span> <span class="p">)</span>
+<span class="line-number">6</span>  <span class="p">{</span>
+<span class="line-number">7</span>    <span class="k">if</span> <span class="p">(</span> <span class="o">*</span><span class="p">((</span><span class="n">_DWORD</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">data</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span> <span class="o">!=</span> <span class="n">a1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">a1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">a1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">)</span>
+<span class="line-number">8</span>    <span class="p">{</span>
+<span class="line-number">9</span>      <span class="n">puts</span><span class="p">(</span><span class="s2">&quot;No flag for you!&quot;</span><span class="p">);</span>
+<span class="line-number">10</span>      <span class="k">return</span> <span class="mi">4</span><span class="p">;</span>
+<span class="line-number">11</span>    <span class="p">}</span>
+<span class="line-number">12</span>  <span class="p">}</span>
+<span class="line-number">13</span>  <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">14</span><span class="p">}</span></code></pre>
+<p>Ta thấy chương trình lấy 4 bytes<code>(*((_DWORD *))</code> từ mảng data</p>
+<ul>
+<li>Như vậy chương trình lấy input của ta mũ 3 lên rồi so sánh với mỗi 4 bytes của mảng data, giờ ta trích xuất dữ liệu từ data thôi.</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">void</span> <span class="n">__fastcall</span> <span class="n">InitData</span><span class="p">()</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span>  <span class="n">dword_4090</span> <span class="o">=</span> <span class="mi">1520875</span><span class="p">;</span>
+<span class="line-number">4</span>  <span class="n">data</span> <span class="o">=</span> <span class="p">(</span><span class="n">__int128</span><span class="p">)</span><span class="n">_mm_load_si128</span><span class="p">((</span><span class="n">const</span> <span class="n">__m128i</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">xmmword_2170</span><span class="p">);</span>
+<span class="line-number">5</span>  <span class="n">xmmword_4050</span> <span class="o">=</span> <span class="p">(</span><span class="n">__int128</span><span class="p">)</span><span class="n">_mm_load_si128</span><span class="p">((</span><span class="n">const</span> <span class="n">__m128i</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">xmmword_2180</span><span class="p">);</span>
+<span class="line-number">6</span>  <span class="n">xmmword_4060</span> <span class="o">=</span> <span class="p">(</span><span class="n">__int128</span><span class="p">)</span><span class="n">_mm_load_si128</span><span class="p">((</span><span class="n">const</span> <span class="n">__m128i</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">xmmword_2190</span><span class="p">);</span>
+<span class="line-number">7</span>  <span class="n">xmmword_4070</span> <span class="o">=</span> <span class="p">(</span><span class="n">__int128</span><span class="p">)</span><span class="n">_mm_load_si128</span><span class="p">((</span><span class="n">const</span> <span class="n">__m128i</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">xmmword_21A0</span><span class="p">);</span>
+<span class="line-number">8</span>  <span class="n">xmmword_4080</span> <span class="o">=</span> <span class="p">(</span><span class="n">__int128</span><span class="p">)</span><span class="n">_mm_load_si128</span><span class="p">((</span><span class="n">const</span> <span class="n">__m128i</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">xmmword_21B0</span><span class="p">);</span>
+<span class="line-number">9</span><span class="p">}</span></code></pre>
+<p><img src="https://hackmd.io/_uploads/BykG9NKHZx.png" alt="image"><br>
+Ta trích xuất tay được mảng đích như sau :</p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">ata</span> <span class="o">=</span> <span class="p">[</span><span class="mh">0x00013693</span><span class="p">,</span>     <span class="mh">0x0006b2c0</span><span class="p">,</span>     <span class="mh">0x0011a9f9</span><span class="p">,</span>     <span class="mh">0x00157000</span><span class="p">,</span>
+<span class="line-number">2</span><span class="mh">0x0001cb91</span><span class="p">,</span>     <span class="mh">0x001bb528</span><span class="p">,</span>     <span class="mh">0x001bb528</span><span class="p">,</span>     <span class="mh">0x000ded21</span><span class="p">,</span>
+<span class="line-number">3</span><span class="mh">0x00144f38</span><span class="p">,</span>     <span class="mh">0x000fb89d</span>      <span class="p">,</span><span class="mh">0x00169b48</span><span class="p">,</span>    <span class="mh">0x000d151f</span><span class="p">,</span>
+<span class="line-number">4</span><span class="mh">0x0008b98b</span><span class="p">,</span>     <span class="mh">0x0017d140</span><span class="p">,</span>     <span class="mh">0x000ded21</span><span class="p">,</span>     <span class="mh">0x001338c0</span><span class="p">,</span>
+<span class="line-number">5</span><span class="mh">0x001338c0</span><span class="p">,</span>     <span class="mh">0x0011a9f9</span><span class="p">,</span>     <span class="mh">0x0001b000</span>      <span class="p">,</span><span class="mh">0x00144f38</span><span class="p">,</span>
+<span class="line-number">6</span><span class="mh">0x001734eb</span><span class="p">]</span></code></pre>
+<p>Dựa vào logic hàm CheckFlag ta có script python sau:</p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mh">0x00013693</span><span class="p">,</span>     <span class="mh">0x0006b2c0</span><span class="p">,</span>     <span class="mh">0x0011a9f9</span><span class="p">,</span>     <span class="mh">0x00157000</span><span class="p">,</span>
+<span class="line-number">2</span><span class="mh">0x0001cb91</span><span class="p">,</span>     <span class="mh">0x001bb528</span><span class="p">,</span>     <span class="mh">0x001bb528</span><span class="p">,</span>     <span class="mh">0x000ded21</span><span class="p">,</span>
+<span class="line-number">3</span><span class="mh">0x00144f38</span><span class="p">,</span>     <span class="mh">0x000fb89d</span>      <span class="p">,</span><span class="mh">0x00169b48</span><span class="p">,</span>    <span class="mh">0x000d151f</span><span class="p">,</span>
+<span class="line-number">4</span><span class="mh">0x0008b98b</span><span class="p">,</span>     <span class="mh">0x0017d140</span><span class="p">,</span>     <span class="mh">0x000ded21</span><span class="p">,</span>     <span class="mh">0x001338c0</span><span class="p">,</span>
+<span class="line-number">5</span><span class="mh">0x001338c0</span><span class="p">,</span>     <span class="mh">0x0011a9f9</span><span class="p">,</span>     <span class="mh">0x0001b000</span>      <span class="p">,</span><span class="mh">0x00144f38</span><span class="p">,</span>
+<span class="line-number">6</span><span class="mh">0x001734eb</span><span class="p">]</span>
+<span class="line-number">7</span>
+<span class="line-number">8</span><span class="n">flag</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="line-number">9</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+<span class="line-number">10</span>    <span class="n">flag</span> <span class="o">+=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">))))</span>
+<span class="line-number">11</span>
+<span class="line-number">12</span><span class="nb">print</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+<span class="line-number">13</span><span class="c1"># flag = CTFlearn{+Lip1zzaner_Stalli0ns}</span></code></pre>
+<h1>5.Raspberry</h1>
+<ul>
+<li>Chương trình yêu cầu ta nhập flag có 19 kí tự, mỗi kí tự được qua xử lí bởi các hàm khác nhau. Vì 9 kí tự đầu là <code>CTFlearn{</code> và kí tự cuối là <code>}</code> nên ta chỉ việc xử lí 9 hàm còn lại</li>
+<li>Hàm 10:</li>
+</ul>
+<div class="code-label">py</div><pre class="highlight"><code><span class="n">_TenthLetter</span><span class="p">:</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">D6</span>                 <span class="n">inc</span>     <span class="n">rcx</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">D9</span>                 <span class="n">xor</span>     <span class="n">rax</span><span class="p">,</span> <span class="n">rax</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">DC</span>                 <span class="n">xor</span>     <span class="n">rbx</span><span class="p">,</span> <span class="n">rbx</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">DF</span>                 <span class="n">mov</span>     <span class="n">al</span><span class="p">,</span> <span class="p">[</span><span class="n">r8</span><span class="o">+</span><span class="mi">9</span><span class="p">]</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mf">00000000004011E3</span>                 <span class="n">cmp</span>     <span class="n">al</span><span class="p">,</span> <span class="mi">0</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mf">00000000004011E5</span>                 <span class="n">jz</span>      <span class="n">_TooShort</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">EB</span>                 <span class="n">cmp</span>     <span class="n">al</span><span class="p">,</span> <span class="mi">2</span><span class="n">Bh</span> <span class="p">;</span> <span class="s1">&#39;+&#39;</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">ED</span>                 <span class="n">mov</span>     <span class="n">bl</span><span class="p">,</span> <span class="p">[</span><span class="n">r8</span><span class="o">+</span><span class="mi">9</span><span class="p">]</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">F1</span>                 <span class="n">jnz</span>     <span class="n">_BadChar</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004011</span><span class="n">F7</span>                 <span class="n">call</span>    <span class="n">_PrintChar</span></code></pre>
+<ul>
+<li>Hàm thứ 11:</li>
+</ul>
+<pre class="highlight"><code>.text:00000000004011FC                 inc     rcx
+.text:00000000004011FF                 xor     rax, rax
+.text:0000000000401202                 xor     rbx, rbx
+.text:0000000000401205                 mov     al, [r8+0Ah]
+.text:0000000000401209                 cmp     al, 0
+.text:000000000040120B                 jz      _TooShort
+.text:0000000000401211                 xor     al, 0CBh
+.text:0000000000401213                 cmp     al, 8Dh
+.text:0000000000401215                 mov     bl, [r8+0Ah]
+.text:0000000000401219                 jnz     _BadChar
+.text:000000000040121F                 call    _PrintChar
+
+ # ta tính được 0CBh XOR 8Dh = &#39;F&#39;</code></pre>
+<p>Hàm thứ 12</p>
+<pre class="highlight"><code>.text:0000000000401227                 xor     rax, rax
+.text:000000000040122A                 xor     rbx, rbx
+.text:000000000040122D                 mov     al, [r8+0Bh]
+.text:0000000000401231                 cmp     al, 0
+.text:0000000000401233                 jz      _TooShort
+.text:0000000000401239                 mov     bl, [r8+0Bh]
+.text:000000000040123D                 add     rax, 22h ; &#39;&quot;&#39;
+.text:0000000000401241                 cmp     rax, 94h
+.text:0000000000401247                 jnz     _BadChar
+.text:000000000040124D                 call    _PrintChar
+
+# ta có 94h - 22h = &#39;r&#39;</code></pre>
+<p>Hàm 13</p>
+<div class="code-label">p</div><pre class="highlight"><code>_ThirteenthLetter:
+.text:0000000000401252                 inc     rcx
+.text:0000000000401255                 xor     rax, rax
+.text:0000000000401258                 xor     rbx, rbx
+.text:000000000040125B                 mov     al, [r8+0Ch]
+.text:000000000040125F                 cmp     al, 0
+.text:0000000000401261                 jz      _TooShort
+.text:0000000000401267                 mov     bl, [r8+0Ch]
+.text:000000000040126B                 sub     rax, 22h ; &#39;&quot;&#39;
+.text:000000000040126F                 cmp     rax, 53h ; &#39;S&#39;
+.text:0000000000401273                 jnz     _BadChar
+.text:0000000000401279                 call    _PrintChar
+
+# ta có 53h + 22h = &#39;u&#39;</code></pre>
+<p>Hàm 14</p>
+<div class="code-label">p</div><pre class="highlight"><code>                                       inc     rcx
+.text:0000000000401281                 xor     rax, rax
+.text:0000000000401284                 xor     rbx, rbx
+.text:0000000000401287                 mov     al, [r8+0Dh]
+.text:000000000040128B                 cmp     al, 0
+.text:000000000040128D                 jz      _TooShort
+.text:0000000000401293                 mov     ebx, 15h
+.text:0000000000401298                 mul     rbx   ; nhân
+.text:000000000040129B                 cmp     rax, 89Dh
+.text:00000000004012A1                 mov     bl, [r8+0Dh]
+.text:00000000004012A5                 jnz     _BadChar
+.text:00000000004012AB                 call    _PrintChar
+
+# Ta có  0x89Dh / 15h = &#39;i&#39;   </code></pre>
+<p>Hàm 15</p>
+<div class="code-label">py</div><pre class="highlight"><code><span class="n">_FifthteenthLetter</span><span class="p">:</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">B0</span>                 <span class="n">inc</span>     <span class="n">rcx</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">B3</span>                 <span class="n">xor</span>     <span class="n">rax</span><span class="p">,</span> <span class="n">rax</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">B6</span>                 <span class="n">xor</span>     <span class="n">rbx</span><span class="p">,</span> <span class="n">rbx</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">B9</span>                 <span class="n">xor</span>     <span class="n">rdx</span><span class="p">,</span> <span class="n">rdx</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">BC</span>                 <span class="n">mov</span>     <span class="n">al</span><span class="p">,</span> <span class="p">[</span><span class="n">r8</span><span class="o">+</span><span class="mi">0</span><span class="n">Eh</span><span class="p">]</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">C0</span>                 <span class="n">cmp</span>     <span class="n">al</span><span class="p">,</span> <span class="mi">0</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">C2</span>                 <span class="n">jz</span>      <span class="n">_TooShort</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">C8</span>                 <span class="n">mov</span>     <span class="n">ebx</span><span class="p">,</span> <span class="mi">15</span><span class="n">h</span>  <span class="p">;</span> <span class="n">số</span> <span class="n">được</span> <span class="n">chia</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">CD</span>                 <span class="n">div</span>     <span class="n">rbx</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">D0</span>                 <span class="n">cmp</span>     <span class="n">rax</span><span class="p">,</span> <span class="mi">5</span>      <span class="p">;</span> <span class="n">phần</span> <span class="n">chia</span> <span class="n">hết</span> 
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">D4</span>                 <span class="n">mov</span>     <span class="n">bl</span><span class="p">,</span> <span class="p">[</span><span class="n">r8</span><span class="o">+</span><span class="mi">0</span><span class="n">Eh</span><span class="p">]</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">D8</span>                 <span class="n">jnz</span>     <span class="n">_BadChar</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mi">00000000004012</span><span class="n">DE</span>                 <span class="n">cmp</span>     <span class="n">rdx</span><span class="p">,</span> <span class="mi">0</span><span class="n">Bh</span>    <span class="p">;</span> <span class="n">Phần</span> <span class="n">dư</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mf">00000000004012E2</span>                 <span class="n">jnz</span>     <span class="n">_BadChar</span>
+<span class="o">.</span><span class="n">text</span><span class="p">:</span><span class="mf">00000000004012E8</span>                 <span class="n">call</span>    <span class="n">_PrintChar</span>
+
+<span class="c1"># Ta có lệnh div sẽ tách kết quả ra thành 2 phần </span>
+<span class="n">Phần</span> <span class="n">dư</span> <span class="p">:</span> <span class="n">RDX</span>
+<span class="n">Phần</span> <span class="n">chia</span> <span class="n">hết</span> <span class="p">:</span> <span class="n">RAX</span>
+<span class="o">=&gt;</span> <span class="n">ta</span> <span class="n">có</span> <span class="nb">input</span> <span class="o">=</span> <span class="mi">15</span><span class="n">h</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">0</span><span class="n">Bh</span> <span class="o">=</span> <span class="s1">&#39;t&#39;</span></code></pre>
+<p>Hàm 16</p>
+<div class="code-label">pyth</div><pre class="highlight"><code>_SixteenthLetter:
+.text:00000000004012ED                 inc     rcx
+.text:00000000004012F0                 xor     rax, rax
+.text:00000000004012F3                 xor     rbx, rbx
+.text:00000000004012F6                 xor     rdx, rdx
+.text:00000000004012F9                 mov     al, [r8+0Fh]
+.text:00000000004012FD                 cmp     al, 0
+.text:00000000004012FF                 jz      _TooShort
+.text:0000000000401305                 mov     bl, [r8+0Fh]
+.text:0000000000401309                 shl     rax, 1    ; dịch trái 1 bit
+.text:000000000040130C                 cmp     rax, 62h ; &#39;b&#39;
+.text:0000000000401310                 jnz     _BadChar
+.text:0000000000401316                 call    _PrintChar
+
+
+# Ta dịch phải 1 bit   0x62 &gt;&gt; 1 = &#39;1&#39;</code></pre>
+<p>Hàm 17</p>
+<div class="code-label">pyth</div><pre class="highlight"><code>_SeventeenthLetter:
+.text:000000000040131B                 inc     rcx
+.text:000000000040131E                 xor     rax, rax
+.text:0000000000401321                 xor     rbx, rbx
+.text:0000000000401324                 xor     rdx, rdx
+.text:0000000000401327                 mov     bl, [r8+10h]
+.text:000000000040132B                 cmp     bl, 0
+.text:000000000040132E                 jz      _TooShort
+.text:0000000000401334                 cmp     bl, 32h ; &#39;2&#39;
+.text:0000000000401337                 jnz     _BadChar
+.text:000000000040133D                 call    _PrintChar
+
+#  2</code></pre>
+<p>Hàm 18</p>
+<div class="code-label">pyth</div><pre class="highlight"><code>.text:0000000000401342 _EighteenthLetter:
+.text:0000000000401342                 inc     rcx
+.text:0000000000401345                 xor     rax, rax
+.text:0000000000401348                 xor     rbx, rbx
+.text:000000000040134B                 xor     rdx, rdx
+.text:000000000040134E                 mov     al, [r8+11h]
+.text:0000000000401352                 cmp     al, 0
+.text:0000000000401354                 jz      _TooShort
+.text:000000000040135A                 mov     bl, [r8+11h]
+.text:000000000040135E                 shl     rax, 4
+.text:0000000000401362                 cmp     rax, 330h
+.text:0000000000401368                 jnz     _BadChar
+.text:000000000040136E                 call    _PrintChar
+
+# dịch phải 4 bit : 330h &gt;&gt; 4 = &#39;3&#39;</code></pre>
+<ul>
+<li>Đến đây ta biết được rằng kí tự thứ 19 là '}'</li>
+<li>Ghép lại và ta được flag : <code>CTFlearn{+Fruit123}</code></li>
+</ul>
+<h1>6.Recklinghausen</h1>
+<ul>
+<li>Load vào ida ta thấy hàm CheckMsg</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">__int64</span> <span class="n">__fastcall</span> <span class="n">CheckMsg</span><span class="p">(</span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">a1</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span> <span class="n">size_t</span> <span class="n">v1</span><span class="p">;</span> <span class="o">//</span> <span class="n">r8</span>
+<span class="line-number">4</span> <span class="n">__int64</span> <span class="n">result</span><span class="p">;</span> <span class="o">//</span> <span class="n">rax</span>
+<span class="line-number">5</span> <span class="n">__int64</span> <span class="n">v3</span><span class="p">;</span> <span class="o">//</span> <span class="n">rax</span>
+<span class="line-number">6</span>
+<span class="line-number">7</span> <span class="n">v1</span> <span class="o">=</span> <span class="n">strlen</span><span class="p">(</span><span class="n">a1</span><span class="p">);</span>
+<span class="line-number">8</span> <span class="n">result</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">9</span> <span class="k">if</span> <span class="p">(</span> <span class="p">(</span><span class="n">unsigned</span> <span class="n">__int8</span><span class="p">)</span><span class="n">msg5</span> <span class="o">==</span> <span class="n">v1</span> <span class="p">)</span>
+<span class="line-number">10</span> <span class="p">{</span>
+<span class="line-number">11</span>   <span class="k">if</span> <span class="p">(</span> <span class="n">msg5</span> <span class="p">)</span>
+<span class="line-number">12</span>   <span class="p">{</span>
+<span class="line-number">13</span>     <span class="n">v3</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">14</span>     <span class="k">while</span> <span class="p">(</span> <span class="n">byte_50E2</span><span class="p">[</span><span class="n">v3</span><span class="p">]</span> <span class="o">==</span> <span class="p">((</span><span class="n">unsigned</span> <span class="n">__int8</span><span class="p">)</span><span class="n">byte_50E1</span> <span class="o">^</span> <span class="n">a1</span><span class="p">[</span><span class="n">v3</span><span class="p">])</span> <span class="p">)</span>
+<span class="line-number">15</span>     <span class="p">{</span>
+<span class="line-number">16</span>       <span class="k">if</span> <span class="p">(</span> <span class="p">(</span><span class="n">unsigned</span> <span class="n">__int8</span><span class="p">)</span><span class="n">msg5</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">++</span><span class="n">v3</span> <span class="p">)</span>
+<span class="line-number">17</span>         <span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+<span class="line-number">18</span>     <span class="p">}</span>
+<span class="line-number">19</span>     <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="line-number">20</span>   <span class="p">}</span>
+<span class="line-number">21</span>   <span class="k">else</span>
+<span class="line-number">22</span>   <span class="p">{</span>
+<span class="line-number">23</span>     <span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+<span class="line-number">24</span>   <span class="p">}</span>
+<span class="line-number">25</span> <span class="p">}</span>
+<span class="line-number">26</span> <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+<span class="line-number">27</span><span class="p">}</span></code></pre>
+<ul>
+<li>Chương trình sẽ lấy input XOR với <code>byte_50E1</code> sao cho bằng với  <code>byte_50E2[v3]</code></li>
+<li>Dễ dàng viết được script sau:</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mh">0x3D</span><span class="p">,</span> <span class="mh">0x2A</span><span class="p">,</span> <span class="mh">0x38</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="mh">0x1B</span><span class="p">,</span> <span class="mh">0x1F</span><span class="p">,</span> <span class="mh">0x0C</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span> <span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x2C</span><span class="p">,</span> 
+<span class="line-number">2</span>  <span class="mh">0x0B</span><span class="p">,</span> <span class="mh">0x16</span><span class="p">,</span> <span class="mh">0x0C</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">,</span> <span class="mh">0x1B</span><span class="p">,</span> <span class="mh">0x0D</span><span class="p">,</span> <span class="mh">0x0A</span><span class="p">,</span> <span class="mh">0x0D</span><span class="p">,</span> <span class="mh">0x0E</span><span class="p">,</span> <span class="mh">0x17</span><span class="p">,</span> 
+<span class="line-number">3</span>  <span class="mh">0x1B</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="mh">0x1B</span><span class="p">,</span> <span class="mh">0x21</span><span class="p">,</span> <span class="mh">0x38</span><span class="p">,</span> <span class="mh">0x1B</span><span class="p">,</span> <span class="mh">0x0D</span><span class="p">,</span> <span class="mh">0x0A</span><span class="p">,</span> <span class="mh">0x17</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">,</span> 
+<span class="line-number">4</span>  <span class="mh">0x1F</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="mh">0x03</span> <span class="p">]</span> 
+<span class="line-number">5</span><span class="n">key</span> <span class="o">=</span> <span class="mh">0x7E</span>
+<span class="line-number">6</span>
+<span class="line-number">7</span><span class="n">flag</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="line-number">8</span>
+<span class="line-number">9</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+<span class="line-number">10</span>    <span class="c1"># Thực hiện phép XOR ngược lại để tìm ký tự gốc</span>
+<span class="line-number">11</span>    <span class="n">flag</span> <span class="o">+=</span> <span class="nb">chr</span><span class="p">(</span><span class="n">i</span> <span class="o">^</span> <span class="n">key</span><span class="p">)</span>
+<span class="line-number">12</span>
+<span class="line-number">13</span><span class="nb">print</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+<span class="line-number">14</span><span class="c1"># flag = CTFlearn{Ruhrfestspiele_Festival}</span></code></pre>
+<h1>7. Rzeszow</h1>
+<ul>
+<li>Chương trình yêu cầu ta nhập flag có độ dài là 20, định dạng CTFlearn{aaaaaaaaaa}.</li>
+</ul>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">strncpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v21</span><span class="p">,</span><span class="w"> </span><span class="n">v3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAu</span><span class="p">);</span></code></pre>
+<ul>
+<li>Chường trình sẽ lấy phần bên trong flag lần lượt gắn với v21 đến v29</li>
+<li>Ta có phép biến đổi flag sau:</li>
+</ul>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v21</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF00D</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v21</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v21</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v21</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v21</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v21</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">2</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v22</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF010</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v22</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v22</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v22</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v22</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v22</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">3</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v23</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF013</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v23</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v23</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v23</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v23</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v23</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">6</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">4</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v24</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF016</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v24</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v24</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v24</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v24</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v24</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">5</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v25</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF019</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v25</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v25</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">12</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">6</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v26</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF01C</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v26</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v26</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v26</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v26</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v26</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">15</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">7</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v27</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF01F</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v27</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v27</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v27</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v27</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v27</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">18</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">8</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v28</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF022</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v28</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v28</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v28</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v28</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v28</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">21</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">9</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v29</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF025</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v29</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v29</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v29</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v29</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v29</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">24</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span>
+<span class="line-number">10</span><span class="w">                 </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">kernelenc</span><span class="p">[(</span><span class="mh">0xBAADF028</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">v30</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v30</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v30</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v30</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v30</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">27</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FF</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v30</span><span class="w"> </span><span class="p">)</span></code></pre>
+<ul>
+<li>Với mỗi thứ tự v21 - v30, nó phải bằng kernelenc[index]</li>
+<li>index được tính bằng:<br>
+$$<br>
+index = ((0xBAADF010 + 3i) modulo( input^3 + input^2 + 3i)) &amp; 0x1FF<br>
+$$</li>
+<li>Lấy dữ liệu từ mảng <code>kernelenc</code>.</li>
+<li>Ta có có scipt brute-force sau:</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">kernelenc</span> <span class="o">=</span> <span class="p">(</span>
+<span class="line-number">2</span>    <span class="s2">&quot;W8Hj?1VESL^g4xwcvtW</span><span class="si">%hu</span><span class="s2">mtEosd$Fq^dXPvi$#sSEe@o618Zl9.5PFrvC%O_E*LB&quot;</span>
+<span class="line-number">3</span>    <span class="s2">&quot;%Igl8qur9SuLAp4MkK#pRzwJHI*Fn9mUs%MGK^RQKO.G*JFJvV%?VJpCpVF9eJuz5&quot;</span>
+<span class="line-number">4</span>    <span class="s2">&quot;&amp;kB!&amp;_VF5DrF?U?jfm&amp;x^9aC7X2(&amp;cGGzbLbOsSOuBeq*ZT</span><span class="si">%f</span><span class="s2">pc&amp;9riTDO5X%RuTK&quot;</span>
+<span class="line-number">5</span>    <span class="s2">&quot;I@vcqu#CsTAp$Q9WoXJv96.ySdB2EfMK*$NX?.U*aDrfPQQPhFB9cC6y0hMGvbgjB&quot;</span>
+<span class="line-number">6</span>    <span class="s2">&quot;ogSux65gTL#Cm9TQt7nTayu9Vr%thh2GnnikE8JnIwlHfreZep^sZ6IrnXT#qu50L&quot;</span>
+<span class="line-number">7</span>    <span class="s2">&quot;v.Rd_XPDfgwzWcJ3ISjKM!ftRllVyF$?RE_dcJT5&amp;uKZJ!WsqR853uLzcs!8&amp;VyRu&quot;</span>
+<span class="line-number">8</span>    <span class="s2">&quot;TDsiq#6PdmBNlPI$tPi?wZ5$ACCf9yda!OkP.Dc73Nx.Nt1Rj0O.?P!sZDB^d0LN1&quot;</span>
+<span class="line-number">9</span>    <span class="s2">&quot;qXR31!t?OZ#mm7SfZHPO*4gx1J0nyC^d2EKeq^f4h7mSqaIcMv0ZT@G0M&quot;</span>
+<span class="line-number">10</span><span class="p">)</span>
+<span class="line-number">11</span>
+<span class="line-number">12</span><span class="n">flag</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="line-number">13</span>
+<span class="line-number">14</span><span class="n">key1</span> <span class="o">=</span> <span class="mh">0xBAADF00D</span>
+<span class="line-number">15</span>
+<span class="line-number">16</span><span class="k">for</span> <span class="n">i</span>  <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<span class="line-number">17</span>   <span class="n">cur_key</span> <span class="o">=</span> <span class="n">key1</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">i</span>
+<span class="line-number">18</span>   <span class="n">cur_offset</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">i</span>
+<span class="line-number">19</span>   
+<span class="line-number">20</span>   <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">127</span><span class="p">):</span>
+<span class="line-number">21</span>       <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">cur_key</span> <span class="o">%</span> <span class="p">(</span><span class="n">char</span> <span class="o">*</span> <span class="n">char</span> <span class="o">*</span> <span class="n">char</span> <span class="o">+</span> <span class="n">char</span> <span class="o">*</span> <span class="n">char</span> <span class="o">+</span> <span class="n">cur_offset</span><span class="p">))</span> <span class="o">&amp;</span> <span class="mh">0x1FF</span>
+<span class="line-number">22</span>       <span class="k">if</span> <span class="n">kernelenc</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">==</span> <span class="nb">chr</span><span class="p">(</span><span class="n">char</span><span class="p">):</span>
+<span class="line-number">23</span>          <span class="n">flag</span> <span class="o">+=</span> <span class="nb">chr</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+<span class="line-number">24</span>          
+<span class="line-number">25</span><span class="nb">print</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+<span class="line-number">26</span><span class="c1">#flag = CTFlearn{K0nstancja}</span></code></pre>
+<h1>8.Riga</h1>
+<ul>
+<li>Load vào ida, ta có:</li>
+<li>Hàm mã hóa input :</li>
+</ul>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="kr">__int64</span><span class="w"> </span><span class="kr">__fastcall</span><span class="w"> </span><span class="n">HerbalTea0</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span><span class="w"> </span><span class="c1">// zf</span>
+<span class="line-number">4</span><span class="w">  </span><span class="n">__time_t</span><span class="w"> </span><span class="n">tv_sec</span><span class="p">;</span><span class="w"> </span><span class="c1">// rax</span>
+<span class="line-number">5</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span><span class="w"> </span><span class="c1">// rdx</span>
+<span class="line-number">6</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v4</span><span class="p">;</span><span class="w"> </span><span class="c1">// rcx</span>
+<span class="line-number">7</span><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v5</span><span class="p">;</span><span class="w"> </span><span class="c1">// rax</span>
+<span class="line-number">8</span><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">v6</span><span class="p">;</span><span class="w"> </span><span class="c1">// dl</span>
+<span class="line-number">9</span><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="w"> </span><span class="n">v7</span><span class="p">;</span><span class="w"> </span><span class="c1">// al</span>
+<span class="line-number">10</span><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="w"> </span><span class="n">v8</span><span class="p">;</span><span class="w"> </span><span class="c1">// dl</span>
+<span class="line-number">11</span><span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">timeval</span><span class="w"> </span><span class="n">v10</span><span class="p">;</span><span class="w"> </span><span class="c1">// [rsp+0h] [rbp-18h] BYREF</span>
+<span class="line-number">12</span>
+<span class="line-number">13</span><span class="w">  </span><span class="n">v1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gettimeofday</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">14</span><span class="w">  </span><span class="n">tv_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">15</span><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v1</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">16</span><span class="w">    </span><span class="n">tv_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v10</span><span class="p">.</span><span class="n">tv_sec</span><span class="p">;</span>
+<span class="line-number">17</span><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">tv_sec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">potato0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">input</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">18</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">19</span><span class="w">  </span><span class="n">v3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="p">;</span>
+<span class="line-number">20</span><span class="w">  </span><span class="o">*</span><span class="p">((</span><span class="n">_DWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mh">0xDEDEDEDE</span><span class="p">;</span>
+<span class="line-number">21</span><span class="w">  </span><span class="n">v4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">22</span><span class="w">  </span><span class="o">*</span><span class="p">((</span><span class="n">_WORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">14</span><span class="p">)</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mh">0xDEDEu</span><span class="p">;</span>
+<span class="line-number">23</span><span class="w">  </span><span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v3</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="mh">0xDEDEDEDEDEDEDEDELL</span><span class="p">;</span>
+<span class="line-number">24</span><span class="w">  </span><span class="n">v5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">((</span><span class="n">_QWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="mh">0xDEDEDEDEDEDEDEDELL</span><span class="p">;</span>
+<span class="line-number">25</span><span class="w">  </span><span class="o">*</span><span class="p">((</span><span class="n">_QWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mh">0xDEDEDEDEDEDEDEDELL</span><span class="p">;</span>
+<span class="line-number">26</span><span class="w">  </span><span class="o">*</span><span class="p">((</span><span class="n">_QWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">input</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v5</span><span class="p">;</span>
+<span class="line-number">27</span><span class="w">  </span><span class="k">do</span>
+<span class="line-number">28</span><span class="w">  </span><span class="p">{</span>
+<span class="line-number">29</span><span class="w">    </span><span class="n">v6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">input</span><span class="p">[</span><span class="n">v4</span><span class="p">];</span>
+<span class="line-number">30</span><span class="w">    </span><span class="n">v7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v6</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">17</span><span class="p">;</span>
+<span class="line-number">31</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)(</span><span class="n">v6</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">17</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">126u</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">32</span><span class="w">    </span><span class="p">{</span>
+<span class="line-number">33</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">((</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)(</span><span class="n">v6</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">78</span><span class="p">)</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="mh">0xCB</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">pickles0</span><span class="p">[</span><span class="n">v4</span><span class="p">]</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">34</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">35</span><span class="w">    </span><span class="p">}</span>
+<span class="line-number">36</span><span class="w">    </span><span class="k">else</span>
+<span class="line-number">37</span><span class="w">    </span><span class="p">{</span>
+<span class="line-number">38</span><span class="w">      </span><span class="n">v8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v6</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">112</span><span class="p">;</span>
+<span class="line-number">39</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v7</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">32u</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">40</span><span class="w">        </span><span class="n">v7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v8</span><span class="p">;</span>
+<span class="line-number">41</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">v7</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="mh">0xCB</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">pickles0</span><span class="p">[</span><span class="n">v4</span><span class="p">]</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">42</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">43</span><span class="w">    </span><span class="p">}</span>
+<span class="line-number">44</span><span class="w">    </span><span class="o">++</span><span class="n">v4</span><span class="p">;</span>
+<span class="line-number">45</span><span class="w">  </span><span class="p">}</span>
+<span class="line-number">46</span><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v4</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">);</span>
+<span class="line-number">47</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="line-number">48</span><span class="p">}</span></code></pre>
+<p>Chú ý:<br>
+<img src="https://hackmd.io/_uploads/rkNWrWFUWl.png" alt="image"></p>
+<ul>
+<li>Input của ta được lưu vào v4 , XOR với 0xDE, trong hàm mã hóa ta lại XOR 0xDE lần nữa =&gt; Input giữ nguyên.<br>
+Tổng quan:</li>
+</ul>
+<ul>
+<li>Lấy v7 = input + 17</li>
+<li>Nếu v7 &gt; 126: (input - 78 ) XOR 0xCB</li>
+<li>Nếu v7 &lt; 126 : ( input ) XOR 0xCB</li>
+<li>Nếu v7 &lt; 32 : (input + 95) XOR 0xCB</li>
+<li>Sau đó sẽ được so sánh với mảng <code>pickles0</code>.<br>
+=&gt; Ta viết được script sau:</li>
+</ul>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">data</span> <span class="o">=</span><span class="p">[</span>
+<span class="line-number">2</span>  <span class="mh">0x9F</span><span class="p">,</span> <span class="mh">0xAE</span><span class="p">,</span> <span class="mh">0x9C</span><span class="p">,</span> <span class="mh">0xB6</span><span class="p">,</span> <span class="mh">0xBD</span><span class="p">,</span> <span class="mh">0xB9</span><span class="p">,</span> <span class="mh">0xEF</span><span class="p">,</span> <span class="mh">0xEB</span><span class="p">,</span> <span class="mh">0xE6</span><span class="p">,</span> <span class="mh">0x9E</span><span class="p">,</span> 
+<span class="line-number">3</span>  <span class="mh">0xB9</span><span class="p">,</span> <span class="mh">0xEC</span><span class="p">,</span> <span class="mh">0xB3</span><span class="p">,</span> <span class="mh">0xB9</span><span class="p">,</span> <span class="mh">0xE3</span><span class="p">,</span> <span class="mh">0xB9</span><span class="p">,</span> <span class="mh">0xBB</span><span class="p">,</span> <span class="mh">0xA8</span><span class="p">,</span> <span class="mh">0x89</span><span class="p">,</span> <span class="mh">0xE3</span><span class="p">,</span> 
+<span class="line-number">4</span>  <span class="mh">0xBD</span><span class="p">,</span> <span class="mh">0xEF</span><span class="p">,</span> <span class="mh">0xBB</span><span class="p">,</span> <span class="mh">0x96</span><span class="p">,</span> <span class="mh">0xB9</span><span class="p">,</span> <span class="mh">0xED</span><span class="p">,</span> <span class="mh">0xE3</span><span class="p">,</span> <span class="mh">0x89</span><span class="p">,</span> <span class="mh">0xB9</span><span class="p">,</span> <span class="mh">0xE4</span> 
+<span class="line-number">5</span><span class="p">]</span>
+<span class="line-number">6</span><span class="n">flag</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="line-number">7</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+<span class="line-number">8</span>    <span class="n">temp</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">^</span> <span class="mh">0xCB</span><span class="p">)</span>  <span class="o">-</span> <span class="mi">17</span>
+<span class="line-number">9</span>    <span class="k">if</span> <span class="n">temp</span> <span class="o">&lt;</span> <span class="mi">32</span><span class="p">:</span>
+<span class="line-number">10</span>       <span class="n">temp</span> <span class="o">+=</span> <span class="mi">95</span>
+<span class="line-number">11</span>    <span class="n">flag</span> <span class="o">+=</span> <span class="nb">chr</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+<span class="line-number">12</span>       
+<span class="line-number">13</span><span class="nb">print</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+<span class="line-number">14</span><span class="o">//</span> <span class="n">flag</span> <span class="p">:</span> <span class="n">CTFlearn</span><span class="p">{</span><span class="n">Daugava_R1ver_Latv1a</span><span class="p">}</span></code></pre>
+<h1>9.Rotterdam</h1>
+<p><img src="https://hackmd.io/_uploads/S1RuKAn8Wl.png" alt="image"></p>
+<ul>
+<li>Bài này yêu cầu ta chỉ nhập phần kernel.</li>
+<li>Load thử vào ida thì thấy chương trình phức tạp hơn hẳn mấy bài easy.<br>
+<img src="https://hackmd.io/_uploads/Sk3tqC38-e.png" alt="image"></li>
+<li>Tại đây ta biết được input phải bé hơn 64 kí tự ( 40h)</li>
+</ul>
+<h2>Part 1</h2>
+<ul>
+<li><img src="https://hackmd.io/_uploads/ByoSs0nUWl.png" alt="image"></li>
+<li>Kiểm tra phần 1 , có thể thấy chương trình gọi rất nhiều hàm <code>_GeTData</code> <img src="https://hackmd.io/_uploads/SJn9jRh8-g.png" alt="image"></li>
+<li>đây có vẻ là 1 bảng tra giá trị được truyền vào của rax sau đó trả về 1 giá trị nào đó . Sau các lệnh gọi hàm sẽ được cộng dồn vào rbx, cuối cùng mang đi XOR với 8 byte đầu của input .</li>
+<li>Ta có công thức sau : <code>part1 ^ rbx = 0x4B227FF781D59A56</code>  để thấy giá trị rbx nhanh nhất ta sẽ debug. <code>rbx=2A460D92F5A1F504</code></li>
+<li>=&gt; part1 = 0x6164726574746f52 -&gt;  (adrettoR) -&gt; ( Rotterda) ( do cấu trức little endian)</li>
+<li>Sau đó kiểm tra kí tự tiếp theo có là <code>_</code> không.<img src="https://hackmd.io/_uploads/HJN_xJ68Zx.png" alt="image"></li>
+</ul>
+<h2>Part 2</h2>
+<p><img src="https://hackmd.io/_uploads/H1jalypLbx.png" alt="image"><br>
+tương tự như trên ta có rax = <code>0xE2F2CEF6</code> sau đó + với rbx , kết quả phải bằng <code>0x15764FF46</code></p>
+<ul>
+<li><code>part2 + 0xE2F2CEF6 = 0x15764FF46</code> =&gt; part 2 = <code>0x74723050</code> -&gt; (tr0P) -&gt; P0rt.</li>
+<li>Cuối cùng thêm <code>_</code>.<img src="https://hackmd.io/_uploads/rJzazJ6I-g.png" alt="image"></li>
+</ul>
+<h2>Part 3</h2>
+<p><img src="https://hackmd.io/_uploads/rymTQkaUWe.png" alt="image"><br>
+Phép trừ <code>rcx, rbx</code> kết quả sẽ được lưu vào rcx.</p>
+<ul>
+<li>input của ta sẽ được lưu vào rax rồi sang rcx. -&gt; rcx là input</li>
+<li>=&gt; Dựa vào đoạn mã trên, t có công thức sau:<br>
+<code> part3 - rbx = 0x17D4A53553</code>, <code>rbx = 0x4D998C32FF</code> =&gt; part 3 = 0x656E316852  -&gt; en1hR  -&gt; Rh1ne</li>
+<li>Cuối cùng thêm <code>_</code><img src="https://hackmd.io/_uploads/HyMtdJpLWg.png" alt="image"></li>
+</ul>
+<h2>Part 4</h2>
+<p><img src="https://hackmd.io/_uploads/r1wdAkp8Zl.png" alt="image"></p>
+<ul>
+<li>ở đây ta có lệnh <code>mul rbx</code> sẽ lấy rax * rbx , kết quả sẽ được lưu vào rax, rdx , trong đó rdx sẽ chứa  bit cao, rax sẽ chứa bit thấp.</li>
+<li>Dựa vào phần so sánh r10 và rax, r11 và rdx ta có:</li>
+<li>r10 sẽ chứa phần bit thấp là <code>0x37F7D400A77B9BE</code></li>
+<li>r11 sẽ chứa phần bit cao là <code>0x6A87544938</code></li>
+<li>Ta có công thức sau:</li>
+<li><code>part4 * rbx = r11:r10</code> ; rbx = <code>0xDEB4FA4D998C32FF</code></li>
+<li>=&gt; <code>part4 = 0x6A87544938037F7D400A77B9BE / 0xDEB4FA4D998C32FF</code> = <code>0x7A74316C42</code> -&gt; zt1lB -&gt; Bl1tz</li>
+<li>Tiếp tục thêm <code>_</code><img src="https://hackmd.io/_uploads/H1Ah-gp8bx.png" alt="image"></li>
+</ul>
+<h2>Part 5</h2>
+<p><img src="https://hackmd.io/_uploads/S148Mx68bx.png" alt="image"></p>
+<ul>
+<li>Ta có phép chia div rcx : chia <code>rax</code> cho <code>rcx</code> rồi lưu  kết quả vào <code>rax</code> , còn <code>rdx</code> sẽ mang số dư. Ở trên ta có <code>rax</code> sẽ mang giá trị của <code>rbx</code></li>
+<li>Tương tự, ta có phép gán <code>mov  r10, rax</code> và <code>mov r11, rdx</code> =&gt; ta có:</li>
+</ul>
+<ul>
+<li>r10 : chứa thương số</li>
+<li>r11 : chứa số dư</li>
+<li>rax (rbx) : số bị chia</li>
+<li>rcx : số chia  ( part 5)<br>
+có công thức sau : <code>rcx = (rax - r11)/ r10</code> ; <code>r10 = 0x4F5352</code> ; <code>r11 = 0x55930DBBE</code> ; <code>rax = 0x1F6FF5218C40DE9C</code><br>
+=&gt; part 5 = rcx = <code>0x6574743157</code> -&gt; ett1W -&gt; W1tte</li>
+</ul>
+<h2>Flag</h2>
+<p>Ghép lại ta có : <code>Rotterda_P0rt_Rh1ne_Bl1tz_W1tte</code><br>
+<img src="https://hackmd.io/_uploads/rJlQse6Lbx.png" alt="image"></p>
+<h1>10. Roma</h1>
+<p><img src="https://hackmd.io/_uploads/rkGY9LQuZe.png" alt="image"><br>
+<img src="https://hackmd.io/_uploads/rJAs9LXu-g.png" alt="image"></p>
+<ul>
+<li><code>lazio</code> : Kiểm tra 9 kí tự đầu và kí tự cuối có đúng format không, copy phần <code>kernel</code> vào <code>dest</code>.</li>
+<li>nếu dest[7] = <code>m</code> thì <code>Tuscany</code>  = 41672 không thì <code>30898</code></li>
+<li>nếu dest[13] = <code>T</code> thì <code>Umbria</code> = 20417 không thì <code>58356</code><br>
+<img src="https://hackmd.io/_uploads/BJ0799SO-x.png" alt="image"><br>
+<img src="https://hackmd.io/_uploads/ryqzi9ruWe.png" alt="image"><br>
+Ta có thể lấy rawdata bằng cách chạy lệnh trên<img src="https://hackmd.io/_uploads/HynNocSu-x.png" alt="image"><br>
+đoạn này sẽ là <code>APULIA </code> của ta.<br>
+Đoạn mã hóa chính của ta sẽ làm hàm <code>calabria</code>.</li>
+</ul>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="kr">__int64</span><span class="w"> </span><span class="kr">__fastcall</span><span class="w"> </span><span class="n">Calabria</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">a2</span><span class="p">)</span>
+<span class="line-number">2</span><span class="p">{</span>
+<span class="line-number">3</span><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">v2</span><span class="p">;</span><span class="w"> </span><span class="c1">// rsi</span>
+<span class="line-number">4</span><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span><span class="w"> </span><span class="c1">// eax</span>
+<span class="line-number">5</span><span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">v4</span><span class="p">;</span><span class="w"> </span><span class="c1">// rax</span>
+<span class="line-number">6</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v5</span><span class="p">;</span><span class="w"> </span><span class="c1">// r8</span>
+<span class="line-number">7</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v6</span><span class="p">;</span><span class="w"> </span><span class="c1">// r14d</span>
+<span class="line-number">8</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v7</span><span class="p">;</span><span class="w"> </span><span class="c1">// rdx</span>
+<span class="line-number">9</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v8</span><span class="p">;</span><span class="w"> </span><span class="c1">// r8d</span>
+<span class="line-number">10</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">result</span><span class="p">;</span><span class="w"> </span><span class="c1">// rax</span>
+<span class="line-number">11</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="c1">// r14</span>
+<span class="line-number">12</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v11</span><span class="p">;</span><span class="w"> </span><span class="c1">// rax</span>
+<span class="line-number">13</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v12</span><span class="p">;</span><span class="w"> </span><span class="c1">// r8</span>
+<span class="line-number">14</span><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v13</span><span class="p">;</span><span class="w"> </span><span class="c1">// r13d</span>
+<span class="line-number">15</span><span class="w">  </span><span class="kr">__int64</span><span class="w"> </span><span class="n">v14</span><span class="p">;</span><span class="w"> </span><span class="c1">// rbp</span>
+<span class="line-number">16</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v15</span><span class="p">;</span><span class="w"> </span><span class="c1">// r8d</span>
+<span class="line-number">17</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v16</span><span class="p">;</span><span class="w"> </span><span class="c1">// r9d</span>
+<span class="line-number">18</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v17</span><span class="p">;</span><span class="w"> </span><span class="c1">// ebx</span>
+<span class="line-number">19</span><span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">v18</span><span class="p">;</span><span class="w"> </span><span class="c1">// [rsp+0h] [rbp-448h]</span>
+<span class="line-number">20</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v20</span><span class="p">;</span><span class="w"> </span><span class="c1">// [rsp+Ch] [rbp-43Ch]</span>
+<span class="line-number">21</span><span class="w">  </span><span class="n">_DWORD</span><span class="w"> </span><span class="n">v21</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w"> </span><span class="c1">// [rsp+10h] [rbp-438h] BYREF</span>
+<span class="line-number">22</span><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">v22</span><span class="p">;</span><span class="w"> </span><span class="c1">// [rsp+410h] [rbp-38h] BYREF</span>
+<span class="line-number">23</span>
+<span class="line-number">24</span><span class="w">  </span><span class="n">v2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">v21</span><span class="p">;</span>
+<span class="line-number">25</span><span class="w">  </span><span class="n">v3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="n">_DWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">Umbria</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">_DWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">Tuscany</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+<span class="line-number">26</span><span class="w">  </span><span class="k">do</span>
+<span class="line-number">27</span><span class="w">  </span><span class="p">{</span>
+<span class="line-number">28</span><span class="w">    </span><span class="n">v2</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="line-number">29</span><span class="w">    </span><span class="o">*</span><span class="p">((</span><span class="n">_DWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">v2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48271</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int64</span><span class="p">)</span><span class="n">v3</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mh">0x7FFFFFFF</span><span class="p">;</span>
+<span class="line-number">30</span><span class="w">    </span><span class="n">v3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48271</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int64</span><span class="p">)</span><span class="n">v3</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mh">0x7FFFFFFF</span><span class="p">;</span>
+<span class="line-number">31</span><span class="w">  </span><span class="p">}</span>
+<span class="line-number">32</span><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v22</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">v2</span><span class="w"> </span><span class="p">);</span>
+<span class="line-number">33</span><span class="w">  </span><span class="n">v4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
+<span class="line-number">34</span><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v4</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">35</span><span class="w">  </span><span class="p">{</span>
+<span class="line-number">36</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">37</span><span class="w">    </span><span class="p">{</span>
+<span class="line-number">38</span><span class="w">      </span><span class="n">v18</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v4</span><span class="p">;</span>
+<span class="line-number">39</span><span class="w">      </span><span class="n">v20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">40</span><span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v11</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">41</span><span class="w">      </span><span class="p">{</span>
+<span class="line-number">42</span><span class="w">        </span><span class="n">v12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="line-number">43</span><span class="w">        </span><span class="n">v13</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">v12</span><span class="p">;</span>
+<span class="line-number">44</span><span class="w">        </span><span class="n">v14</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)((</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="n">v21</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="line-number">45</span><span class="w">                              </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int64</span><span class="p">)(</span><span class="n">v12</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v12</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v12</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">v12</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">37</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v12</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">23</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">37</span><span class="p">));</span>
+<span class="line-number">46</span><span class="w">        </span><span class="n">__printf_chk</span><span class="p">(</span>
+<span class="line-number">47</span><span class="w">          </span><span class="mi">1</span><span class="p">,</span>
+<span class="line-number">48</span><span class="w">          </span><span class="s">&quot;Kernel[%3d] &#39;%c&#39; ascii %3d maps to position %4d 0x%08x</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="line-number">49</span><span class="w">          </span><span class="n">i</span><span class="p">,</span>
+<span class="line-number">50</span><span class="w">          </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">v12</span><span class="p">,</span>
+<span class="line-number">51</span><span class="w">          </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">v12</span><span class="p">,</span>
+<span class="line-number">52</span><span class="w">          </span><span class="n">v14</span><span class="p">,</span>
+<span class="line-number">53</span><span class="w">          </span><span class="n">v21</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="line-number">54</span><span class="w">        </span><span class="n">v15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">((</span><span class="n">_DWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">Apulia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v14</span><span class="p">);</span>
+<span class="line-number">55</span><span class="w">        </span><span class="n">v16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v13</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v21</span><span class="p">[</span><span class="n">v14</span><span class="p">];</span>
+<span class="line-number">56</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v15</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v16</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">57</span><span class="w">        </span><span class="p">{</span>
+<span class="line-number">58</span><span class="w">          </span><span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Woot Woot you found a match! %c</span><span class="se">\n\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">v13</span><span class="p">);</span>
+<span class="line-number">59</span><span class="w">          </span><span class="n">v11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="line-number">60</span><span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v18</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">61</span><span class="w">          </span><span class="p">{</span>
+<span class="line-number">62</span><span class="nl">LABEL_21</span><span class="p">:</span>
+<span class="line-number">63</span><span class="w">            </span><span class="n">v17</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="line-number">64</span><span class="w">            </span><span class="n">v6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v20</span><span class="p">;</span>
+<span class="line-number">65</span><span class="w">            </span><span class="n">v8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v17</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="line-number">66</span><span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">LABEL_11</span><span class="p">;</span>
+<span class="line-number">67</span><span class="w">          </span><span class="p">}</span>
+<span class="line-number">68</span><span class="w">        </span><span class="p">}</span>
+<span class="line-number">69</span><span class="w">        </span><span class="k">else</span>
+<span class="line-number">70</span><span class="w">        </span><span class="p">{</span>
+<span class="line-number">71</span><span class="w">          </span><span class="o">++</span><span class="n">v20</span><span class="p">;</span>
+<span class="line-number">72</span><span class="w">          </span><span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Sorry Dude, %3d) %c 0x%08x does not match 0x%08x :-( </span><span class="se">\n\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v13</span><span class="p">,</span><span class="w"> </span><span class="n">v15</span><span class="p">,</span><span class="w"> </span><span class="n">v16</span><span class="p">);</span>
+<span class="line-number">73</span><span class="w">          </span><span class="n">v11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="line-number">74</span><span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v18</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">75</span><span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">LABEL_21</span><span class="p">;</span>
+<span class="line-number">76</span><span class="w">        </span><span class="p">}</span>
+<span class="line-number">77</span><span class="w">      </span><span class="p">}</span>
+<span class="line-number">78</span><span class="w">    </span><span class="p">}</span>
+<span class="line-number">79</span><span class="w">    </span><span class="n">v5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">80</span><span class="w">    </span><span class="n">v6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">81</span><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">82</span><span class="w">    </span><span class="p">{</span>
+<span class="line-number">83</span><span class="w">      </span><span class="n">v7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)((</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="n">v21</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span>
+<span class="line-number">84</span><span class="w">                           </span><span class="o">%</span><span class="w"> </span><span class="p">((</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span>
+<span class="line-number">85</span><span class="w">                            </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span>
+<span class="line-number">86</span><span class="w">                            </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int64</span><span class="p">)(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span>
+<span class="line-number">87</span><span class="w">                            </span><span class="o">*</span><span class="w"> </span><span class="p">((</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">37L</span><span class="n">L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">23</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span>
+<span class="line-number">88</span><span class="w">                            </span><span class="o">+</span><span class="w"> </span><span class="mi">37</span><span class="p">));</span>
+<span class="line-number">89</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v21</span><span class="p">[</span><span class="n">v7</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kr">__int8</span><span class="p">)</span><span class="n">s</span><span class="p">[</span><span class="n">v5</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">*</span><span class="p">((</span><span class="n">_DWORD</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">Apulia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v7</span><span class="p">)</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">90</span><span class="w">        </span><span class="o">++</span><span class="n">v6</span><span class="p">;</span>
+<span class="line-number">91</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v4</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">92</span><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="line-number">93</span><span class="w">      </span><span class="o">++</span><span class="n">v5</span><span class="p">;</span>
+<span class="line-number">94</span><span class="w">    </span><span class="p">}</span>
+<span class="line-number">95</span><span class="w">    </span><span class="n">v8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="line-number">96</span><span class="nl">LABEL_11</span><span class="p">:</span>
+<span class="line-number">97</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">v8</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">98</span><span class="w">    </span><span class="p">{</span>
+<span class="line-number">99</span><span class="w">      </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="line-number">100</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="n">v6</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">101</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="line-number">102</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="p">)</span>
+<span class="line-number">103</span><span class="w">        </span><span class="n">__printf_chk</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;There were %d errors.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">v6</span><span class="p">);</span>
+<span class="line-number">104</span><span class="w">    </span><span class="p">}</span>
+<span class="line-number">105</span><span class="w">  </span><span class="p">}</span>
+<span class="line-number">106</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="line-number">107</span><span class="p">}</span></code></pre>
+<p>Ta có:</p>
+<ul>
+<li><code>v3</code> sẽ tính seed với <code>v3 = Umbria + (Tuscany &lt;&lt; 16)</code><br>
+<img src="https://hackmd.io/_uploads/ryMHhcBuZl.png" alt="image"></li>
+<li>Khởi tạo 1 mảng 256 phần tử là <code>v21</code> dựa trên seed.</li>
+<li>Tiếp đó chương trình lấy từng phần tử  trong input là <code>v12</code> tính <code>d = (v12 + v12*v12*(v12*(37*v12+ 23)+9)+ 37)</code></li>
+<li>Lấy cái mảng v21 phía trên <code>% d</code> lưu vào <code>v14</code></li>
+<li>Tính : <code>v16</code> = <code>v12 + v14</code> rồi so sánh với mảng <code>APULIA</code> tại vị trí <code>v14</code>, ở đây ta cần tìm <code>v12</code>.</li>
+</ul>
+<p>Ta có script sau:</p>
+<div class="code-label">python</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">APULIA</span> <span class="o">=</span> <span class="p">[</span>
+<span class="line-number">2</span><span class="mh">0x759f7565</span><span class="p">,</span><span class="mh">0x4e10b5f6</span><span class="p">,</span><span class="mh">0x60c0faf7</span><span class="p">,</span><span class="mh">0x43db873e</span><span class="p">,</span><span class="mh">0x1ec87c13</span><span class="p">,</span><span class="mh">0x6cdf0a8e</span><span class="p">,</span><span class="mh">0x1c0bf080</span><span class="p">,</span><span class="mh">0x6f0a293f</span><span class="p">,</span>
+<span class="line-number">3</span><span class="mh">0x7c9ed25f</span><span class="p">,</span><span class="mh">0x3f106e5b</span><span class="p">,</span><span class="mh">0x4b1345b8</span><span class="p">,</span><span class="mh">0x169da4aa</span><span class="p">,</span><span class="mh">0x66a9761c</span><span class="p">,</span><span class="mh">0x4b1b0053</span><span class="p">,</span><span class="mh">0x48018bd4</span><span class="p">,</span><span class="mh">0x5b59a6dd</span><span class="p">,</span>
+<span class="line-number">4</span><span class="mh">0x5d45e8d0</span><span class="p">,</span><span class="mh">0x70bd6a98</span><span class="p">,</span><span class="mh">0x13dca11f</span><span class="p">,</span><span class="mh">0x1e5ecc00</span><span class="p">,</span><span class="mh">0x1476ca83</span><span class="p">,</span><span class="mh">0x2ac328b2</span><span class="p">,</span><span class="mh">0x34b55968</span><span class="p">,</span><span class="mh">0x1ea84865</span><span class="p">,</span>
+<span class="line-number">5</span><span class="mh">0x34f099b3</span><span class="p">,</span><span class="mh">0x431679af</span><span class="p">,</span><span class="mh">0x7a93f5fe</span><span class="p">,</span><span class="mh">0x210fc6db</span><span class="p">,</span><span class="mh">0x0d9bf71c</span><span class="p">,</span><span class="mh">0x23452e6c</span><span class="p">,</span><span class="mh">0x01847832</span><span class="p">,</span><span class="mh">0x20ff5e82</span><span class="p">,</span>
+<span class="line-number">6</span><span class="mh">0x77d63584</span><span class="p">,</span><span class="mh">0x3fd22ac6</span><span class="p">,</span><span class="mh">0x7d93453e</span><span class="p">,</span><span class="mh">0x4bcc2d12</span><span class="p">,</span><span class="mh">0x47d0a794</span><span class="p">,</span><span class="mh">0x5874b9f3</span><span class="p">,</span><span class="mh">0x2184f665</span><span class="p">,</span><span class="mh">0x5e0470d5</span><span class="p">,</span>
+<span class="line-number">7</span><span class="mh">0x473d79ca</span><span class="p">,</span><span class="mh">0x70783cc7</span><span class="p">,</span><span class="mh">0x1f8ede19</span><span class="p">,</span><span class="mh">0x0bc6b936</span><span class="p">,</span><span class="mh">0x03afbe2c</span><span class="p">,</span><span class="mh">0x1e7d62eb</span><span class="p">,</span><span class="mh">0x1c7cec9c</span><span class="p">,</span><span class="mh">0x273d8ed8</span><span class="p">,</span>
+<span class="line-number">8</span><span class="mh">0x1ffffce1</span><span class="p">,</span><span class="mh">0x5d7f6174</span><span class="p">,</span><span class="mh">0x4581ec19</span><span class="p">,</span><span class="mh">0x3c9dfe13</span><span class="p">,</span><span class="mh">0x62b322d6</span><span class="p">,</span><span class="mh">0x2f6d784d</span><span class="p">,</span><span class="mh">0x623792e8</span><span class="p">,</span><span class="mh">0x2cc57e00</span><span class="p">,</span>
+<span class="line-number">9</span><span class="mh">0x0a85ac95</span><span class="p">,</span><span class="mh">0x0b2eb30d</span><span class="p">,</span><span class="mh">0x0a3eecf2</span><span class="p">,</span><span class="mh">0x6ed36e3a</span><span class="p">,</span><span class="mh">0x2ce8fa0f</span><span class="p">,</span><span class="mh">0x2d885943</span><span class="p">,</span><span class="mh">0x10904a5a</span><span class="p">,</span><span class="mh">0x36dd8b9c</span><span class="p">,</span>
+<span class="line-number">10</span><span class="mh">0x58109f7c</span><span class="p">,</span><span class="mh">0x6619d88e</span><span class="p">,</span><span class="mh">0x033a3a86</span><span class="p">,</span><span class="mh">0x104cd226</span><span class="p">,</span><span class="mh">0x0517169d</span><span class="p">,</span><span class="mh">0x4c316910</span><span class="p">,</span><span class="mh">0x589d0caf</span><span class="p">,</span><span class="mh">0x54b89df0</span><span class="p">,</span>
+<span class="line-number">11</span><span class="mh">0x66f52fe7</span><span class="p">,</span><span class="mh">0x11fdb0d9</span><span class="p">,</span><span class="mh">0x5a7128d2</span><span class="p">,</span><span class="mh">0x1ed6aea7</span><span class="p">,</span><span class="mh">0x61fc4aea</span><span class="p">,</span><span class="mh">0x02cee6af</span><span class="p">,</span><span class="mh">0x02a8290f</span><span class="p">,</span><span class="mh">0x79df764a</span><span class="p">,</span>
+<span class="line-number">12</span><span class="mh">0x2e72c718</span><span class="p">,</span><span class="mh">0x3c210546</span><span class="p">,</span><span class="mh">0x5600ad9f</span><span class="p">,</span><span class="mh">0x099896fb</span><span class="p">,</span><span class="mh">0x6ade1d29</span><span class="p">,</span><span class="mh">0x4f444c9c</span><span class="p">,</span><span class="mh">0x6f329279</span><span class="p">,</span><span class="mh">0x407a67cf</span><span class="p">,</span>
+<span class="line-number">13</span><span class="mh">0x685e8102</span><span class="p">,</span><span class="mh">0x334bbc81</span><span class="p">,</span><span class="mh">0x45695c21</span><span class="p">,</span><span class="mh">0x255fbe24</span><span class="p">,</span><span class="mh">0x2feb0aea</span><span class="p">,</span><span class="mh">0x6017f9dc</span><span class="p">,</span><span class="mh">0x488c828e</span><span class="p">,</span><span class="mh">0x3605fa2b</span><span class="p">,</span>
+<span class="line-number">14</span><span class="mh">0x10b9edbf</span><span class="p">,</span><span class="mh">0x622bfbce</span><span class="p">,</span><span class="mh">0x2354419f</span><span class="p">,</span><span class="mh">0x1c191d7d</span><span class="p">,</span><span class="mh">0x236d2450</span><span class="p">,</span><span class="mh">0x705c4437</span><span class="p">,</span><span class="mh">0x0555cde5</span><span class="p">,</span><span class="mh">0x7de8c37c</span><span class="p">,</span>
+<span class="line-number">15</span><span class="mh">0x445ff400</span><span class="p">,</span><span class="mh">0x286fd50a</span><span class="p">,</span><span class="mh">0x3693ee0d</span><span class="p">,</span><span class="mh">0x1f2ddcca</span><span class="p">,</span><span class="mh">0x189e074b</span><span class="p">,</span><span class="mh">0x4d4b1e1f</span><span class="p">,</span><span class="mh">0x56d8a3b5</span><span class="p">,</span><span class="mh">0x1afd864c</span><span class="p">,</span>
+<span class="line-number">16</span><span class="mh">0x42060213</span><span class="p">,</span><span class="mh">0x4aa5d4e7</span><span class="p">,</span><span class="mh">0x7ac7b3cd</span><span class="p">,</span><span class="mh">0x3d410a5f</span><span class="p">,</span><span class="mh">0x7a9b434c</span><span class="p">,</span><span class="mh">0x01cdfcbc</span><span class="p">,</span><span class="mh">0x4779a2f1</span><span class="p">,</span><span class="mh">0x4081a2c8</span><span class="p">,</span>
+<span class="line-number">17</span><span class="mh">0x3ba5a0d1</span><span class="p">,</span><span class="mh">0x7352cb43</span><span class="p">,</span><span class="mh">0x38620df9</span><span class="p">,</span><span class="mh">0x00af2153</span><span class="p">,</span><span class="mh">0x7e0f7047</span><span class="p">,</span><span class="mh">0x40e1066c</span><span class="p">,</span><span class="mh">0x7e4b56b7</span><span class="p">,</span><span class="mh">0x5f904305</span><span class="p">,</span>
+<span class="line-number">18</span><span class="mh">0x527f958b</span><span class="p">,</span><span class="mh">0x46f3bbd0</span><span class="p">,</span><span class="mh">0x1fbda11e</span><span class="p">,</span><span class="mh">0x7d182d42</span><span class="p">,</span><span class="mh">0x217c2e39</span><span class="p">,</span><span class="mh">0x660d953c</span><span class="p">,</span><span class="mh">0x7aee31f8</span><span class="p">,</span><span class="mh">0x178c734e</span><span class="p">,</span>
+<span class="line-number">19</span><span class="mh">0x4be10261</span><span class="p">,</span><span class="mh">0x203bb475</span><span class="p">,</span><span class="mh">0x59c272f3</span><span class="p">,</span><span class="mh">0x6fb300d4</span><span class="p">,</span><span class="mh">0x596fcf92</span><span class="p">,</span><span class="mh">0x1190b718</span><span class="p">,</span><span class="mh">0x15f39da6</span><span class="p">,</span><span class="mh">0x2a8ff765</span><span class="p">,</span>
+<span class="line-number">20</span><span class="mh">0x7fdf6c4e</span><span class="p">,</span><span class="mh">0x011b1e5b</span><span class="p">,</span><span class="mh">0x08478b99</span><span class="p">,</span><span class="mh">0x2a2c9314</span><span class="p">,</span><span class="mh">0x4ac5bbc6</span><span class="p">,</span><span class="mh">0x7a2338c2</span><span class="p">,</span><span class="mh">0x171a52d8</span><span class="p">,</span><span class="mh">0x3c583686</span><span class="p">,</span>
+<span class="line-number">21</span><span class="mh">0x7d09c406</span><span class="p">,</span><span class="mh">0x0411f949</span><span class="p">,</span><span class="mh">0x78f41c03</span><span class="p">,</span><span class="mh">0x54a1f231</span><span class="p">,</span><span class="mh">0x34010077</span><span class="p">,</span><span class="mh">0x4896aaa2</span><span class="p">,</span><span class="mh">0x312578b8</span><span class="p">,</span><span class="mh">0x784707bf</span><span class="p">,</span>
+<span class="line-number">22</span><span class="mh">0x591e34b1</span><span class="p">,</span><span class="mh">0x76431ed7</span><span class="p">,</span><span class="mh">0x59cde2d3</span><span class="p">,</span><span class="mh">0x5c442727</span><span class="p">,</span><span class="mh">0x167f1339</span><span class="p">,</span><span class="mh">0x62f429b4</span><span class="p">,</span><span class="mh">0x14db8aef</span><span class="p">,</span><span class="mh">0x606a29e8</span><span class="p">,</span>
+<span class="line-number">23</span><span class="mh">0x51e00b40</span><span class="p">,</span><span class="mh">0x4433404a</span><span class="p">,</span><span class="mh">0x3ba5903b</span><span class="p">,</span><span class="mh">0x671929cd</span><span class="p">,</span><span class="mh">0x119d666b</span><span class="p">,</span><span class="mh">0x6dd70675</span><span class="p">,</span><span class="mh">0x43a6ddd2</span><span class="p">,</span><span class="mh">0x54e01e8e</span><span class="p">,</span>
+<span class="line-number">24</span><span class="mh">0x7f56b594</span><span class="p">,</span><span class="mh">0x4ea1cfef</span><span class="p">,</span><span class="mh">0x40e159c7</span><span class="p">,</span><span class="mh">0x3ba66add</span><span class="p">,</span><span class="mh">0x0822ff10</span><span class="p">,</span><span class="mh">0x3e91e1cf</span><span class="p">,</span><span class="mh">0x15180f9a</span><span class="p">,</span><span class="mh">0x739ff56c</span><span class="p">,</span>
+<span class="line-number">25</span><span class="mh">0x0e4bad81</span><span class="p">,</span><span class="mh">0x0f7ea68d</span><span class="p">,</span><span class="mh">0x29bfdc1b</span><span class="p">,</span><span class="mh">0x3799838a</span><span class="p">,</span><span class="mh">0x4b22e685</span><span class="p">,</span><span class="mh">0x19789679</span><span class="p">,</span><span class="mh">0x4894e0af</span><span class="p">,</span><span class="mh">0x5feec7e1</span><span class="p">,</span>
+<span class="line-number">26</span><span class="mh">0x70d5ffa2</span><span class="p">,</span><span class="mh">0x2ef464a3</span><span class="p">,</span><span class="mh">0x34263779</span><span class="p">,</span><span class="mh">0x31d9bfcb</span><span class="p">,</span><span class="mh">0x41582553</span><span class="p">,</span><span class="mh">0x3b6bfdef</span><span class="p">,</span><span class="mh">0x7f7b7957</span><span class="p">,</span><span class="mh">0x62c51eb9</span><span class="p">,</span>
+<span class="line-number">27</span><span class="mh">0x6e8357f1</span><span class="p">,</span><span class="mh">0x2faad388</span><span class="p">,</span><span class="mh">0x13763c32</span><span class="p">,</span><span class="mh">0x33173594</span><span class="p">,</span><span class="mh">0x151e8fc6</span><span class="p">,</span><span class="mh">0x3d75c114</span><span class="p">,</span><span class="mh">0x4e4f9abf</span><span class="p">,</span><span class="mh">0x33e13bcd</span><span class="p">,</span>
+<span class="line-number">28</span><span class="mh">0x6268c1b0</span><span class="p">,</span><span class="mh">0x66865950</span><span class="p">,</span><span class="mh">0x6e6e32bc</span><span class="p">,</span><span class="mh">0x1ca41c0c</span><span class="p">,</span><span class="mh">0x03f39fcc</span><span class="p">,</span><span class="mh">0x1e2e8b72</span><span class="p">,</span><span class="mh">0x0a1ede3c</span><span class="p">,</span><span class="mh">0x5227de33</span><span class="p">,</span>
+<span class="line-number">29</span><span class="mh">0x2b4e37e7</span><span class="p">,</span><span class="mh">0x2182b86a</span><span class="p">,</span><span class="mh">0x372964fe</span><span class="p">,</span><span class="mh">0x3615f7e8</span><span class="p">,</span><span class="mh">0x5803e1ab</span><span class="p">,</span><span class="mh">0x03aea310</span><span class="p">,</span><span class="mh">0x4e22dff6</span><span class="p">,</span><span class="mh">0x41a0faab</span><span class="p">,</span>
+<span class="line-number">30</span><span class="mh">0x60ce6b63</span><span class="p">,</span><span class="mh">0x29f40173</span><span class="p">,</span><span class="mh">0x200b02c2</span><span class="p">,</span><span class="mh">0x7bf829c8</span><span class="p">,</span><span class="mh">0x7dfd2ba5</span><span class="p">,</span><span class="mh">0x4c3e5a62</span><span class="p">,</span><span class="mh">0x60fab566</span><span class="p">,</span><span class="mh">0x48e9ab8d</span><span class="p">,</span>
+<span class="line-number">31</span><span class="mh">0x544957f3</span><span class="p">,</span><span class="mh">0x714cc70f</span><span class="p">,</span><span class="mh">0x2bc11ab2</span><span class="p">,</span><span class="mh">0x402a128d</span><span class="p">,</span><span class="mh">0x3ccdc917</span><span class="p">,</span><span class="mh">0x165a98ce</span><span class="p">,</span><span class="mh">0x047d5366</span><span class="p">,</span><span class="mh">0x0b1bb10e</span><span class="p">,</span>
+<span class="line-number">32</span><span class="mh">0x0a33dafa</span><span class="p">,</span><span class="mh">0x479f32cc</span><span class="p">,</span><span class="mh">0x6b05d4e6</span><span class="p">,</span><span class="mh">0x1072333d</span><span class="p">,</span><span class="mh">0x0d22985f</span><span class="p">,</span><span class="mh">0x3df2fba0</span><span class="p">,</span><span class="mh">0x0b501e3a</span><span class="p">,</span><span class="mh">0x27c3ab18</span><span class="p">,</span>
+<span class="line-number">33</span><span class="mh">0x67b258db</span><span class="p">,</span><span class="mh">0x6587efd8</span><span class="p">,</span><span class="mh">0x0ad0a1f9</span><span class="p">,</span><span class="mh">0x4125c005</span><span class="p">,</span><span class="mh">0x1cc12f71</span><span class="p">,</span><span class="mh">0x6e8dd43a</span><span class="p">,</span><span class="mh">0x68dd89a2</span><span class="p">,</span><span class="mh">0x449fe545</span>
+<span class="line-number">34</span><span class="p">]</span>
+<span class="line-number">35</span><span class="n">Tuscany</span> <span class="o">=</span> <span class="mi">41672</span>
+<span class="line-number">36</span><span class="n">Umbria</span> <span class="o">=</span> <span class="mi">58356</span>
+<span class="line-number">37</span><span class="n">flag</span> <span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="line-number">38</span><span class="c1"># seed</span>
+<span class="line-number">39</span><span class="n">v3</span> <span class="o">=</span> <span class="n">Umbria</span> <span class="o">+</span> <span class="p">(</span><span class="n">Tuscany</span> <span class="o">&lt;&lt;</span> <span class="mi">16</span><span class="p">)</span>
+<span class="line-number">40</span><span class="c1"># tạo mảng 256 phần tử</span>
+<span class="line-number">41</span><span class="n">v21</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="line-number">42</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>
+<span class="line-number">43</span>    <span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="mi">48271</span> <span class="o">*</span> <span class="n">v3</span><span class="p">)</span> <span class="o">%</span> <span class="mh">0x7FFFFFFF</span>
+<span class="line-number">44</span>    <span class="n">v21</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="line-number">45</span>    <span class="n">v3</span> <span class="o">=</span> <span class="n">value</span>
+<span class="line-number">46</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+<span class="line-number">47</span>    <span class="k">for</span> <span class="n">v12</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span><span class="mi">127</span><span class="p">):</span>
+<span class="line-number">48</span>        <span class="n">d</span>  <span class="o">=</span> <span class="n">v12</span> <span class="o">+</span> <span class="n">v12</span> <span class="o">*</span> <span class="n">v12</span> <span class="o">*</span> <span class="p">(</span> <span class="n">v12</span> <span class="o">*</span> <span class="p">(</span><span class="mi">37</span> <span class="o">*</span> <span class="n">v12</span> <span class="o">+</span> <span class="mi">23</span><span class="p">)</span> <span class="o">+</span> <span class="mi">9</span> <span class="p">)</span> <span class="o">+</span> <span class="mi">37</span>
+<span class="line-number">49</span>        <span class="n">v14</span> <span class="o">=</span> <span class="p">(</span><span class="n">v21</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">%</span> <span class="n">d</span> <span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFF</span>
+<span class="line-number">50</span>        <span class="k">if</span> <span class="p">(</span><span class="n">v21</span><span class="p">[</span><span class="n">v14</span><span class="p">]</span> <span class="o">+</span> <span class="n">v12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFFF</span> <span class="o">==</span> <span class="n">APULIA</span><span class="p">[</span><span class="n">v14</span><span class="p">]:</span>
+<span class="line-number">51</span>            <span class="n">flag</span> <span class="o">+=</span> <span class="nb">chr</span><span class="p">(</span><span class="n">v12</span><span class="p">)</span>
+<span class="line-number">52</span><span class="nb">print</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+<span class="line-number">53</span><span class="c1"># flag = CTFlearn{K1ng_R0mulus_Of_R0ma}</span></code></pre>
+</body></html>

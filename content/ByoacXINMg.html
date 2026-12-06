@@ -1,0 +1,651 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Windows Internal</title><style>:root{--article-font:'Segoe UI',Arial,sans-serif;--code-font:'Cascadia Code',Consolas,'Liberation Mono',monospace;--article-size:16px;--ink:#30263e;--accent:#5424ac}
+*{box-sizing:border-box}body{font-family:var(--article-font);font-size:var(--article-size);line-height:1.75;color:var(--ink);background:#fffaff;max-width:980px;margin:22px auto;padding:0 24px;overflow-wrap:break-word}h1,h2,h3,h4{font-family:var(--article-font);line-height:1.35;color:var(--accent);margin:1.35em 0 .55em}h1{font-size:1.85em;border-bottom:1px solid #d7c2e9;padding-bottom:.35em}h2{font-size:1.4em}h3{font-size:1.15em}p{margin:.75em 0}a{color:var(--accent)}img{max-width:100%;height:auto;vertical-align:middle}pre{font-family:var(--code-font);font-size:13px;line-height:1.65;background:#242031;color:#f4eafc;padding:14px 16px;border:1px solid #bfa6e0;border-left:3px solid #8254d0;overflow:auto;white-space:pre;overflow-wrap:normal;tab-size:4}code{font-family:var(--code-font);font-size:.9em}pre code{font-size:inherit;white-space:pre}p code,li code,td code{background:#eee2f7;color:#512a86;padding:.12em .25em;overflow-wrap:anywhere} .code-label{font:12px var(--code-font);color:#6b5095;margin-bottom:-.55em} .line-number{display:inline-block;min-width:3.5em;text-align:right;padding-right:1.2em;color:#a599bf;user-select:none}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}td,th{border:1px solid #c8aedc;padding:7px 10px;text-align:left}th{background:#efddf4}blockquote{border-left:3px solid #bca1e8;padding:3px 14px;background:#f6ecfa;margin-left:0}hr{border:0;border-top:1px solid #d7c2e9}mark{background:#f8efa5} @media(max-width:600px){body{padding:0 12px;font-size:15px}}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #49483e }
+.highlight { background: #272822; color: #F8F8F2 }
+.highlight .c { color: #959077 } /* Comment */
+.highlight .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.highlight .esc { color: #F8F8F2 } /* Escape */
+.highlight .g { color: #F8F8F2 } /* Generic */
+.highlight .k { color: #66D9EF } /* Keyword */
+.highlight .l { color: #AE81FF } /* Literal */
+.highlight .n { color: #F8F8F2 } /* Name */
+.highlight .o { color: #FF4689 } /* Operator */
+.highlight .x { color: #F8F8F2 } /* Other */
+.highlight .p { color: #F8F8F2 } /* Punctuation */
+.highlight .ch { color: #959077 } /* Comment.Hashbang */
+.highlight .cm { color: #959077 } /* Comment.Multiline */
+.highlight .cp { color: #959077 } /* Comment.Preproc */
+.highlight .cpf { color: #959077 } /* Comment.PreprocFile */
+.highlight .c1 { color: #959077 } /* Comment.Single */
+.highlight .cs { color: #959077 } /* Comment.Special */
+.highlight .gd { color: #FF4689 } /* Generic.Deleted */
+.highlight .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F8F8F2 } /* Generic.Error */
+.highlight .gh { color: #F8F8F2 } /* Generic.Heading */
+.highlight .gi { color: #A6E22E } /* Generic.Inserted */
+.highlight .go { color: #66D9EF } /* Generic.Output */
+.highlight .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #959077 } /* Generic.Subheading */
+.highlight .gt { color: #F8F8F2 } /* Generic.Traceback */
+.highlight .kc { color: #66D9EF } /* Keyword.Constant */
+.highlight .kd { color: #66D9EF } /* Keyword.Declaration */
+.highlight .kn { color: #FF4689 } /* Keyword.Namespace */
+.highlight .kp { color: #66D9EF } /* Keyword.Pseudo */
+.highlight .kr { color: #66D9EF } /* Keyword.Reserved */
+.highlight .kt { color: #66D9EF } /* Keyword.Type */
+.highlight .ld { color: #E6DB74 } /* Literal.Date */
+.highlight .m { color: #AE81FF } /* Literal.Number */
+.highlight .s { color: #E6DB74 } /* Literal.String */
+.highlight .na { color: #A6E22E } /* Name.Attribute */
+.highlight .nb { color: #F8F8F2 } /* Name.Builtin */
+.highlight .nc { color: #A6E22E } /* Name.Class */
+.highlight .no { color: #66D9EF } /* Name.Constant */
+.highlight .nd { color: #A6E22E } /* Name.Decorator */
+.highlight .ni { color: #F8F8F2 } /* Name.Entity */
+.highlight .ne { color: #A6E22E } /* Name.Exception */
+.highlight .nf { color: #A6E22E } /* Name.Function */
+.highlight .nl { color: #F8F8F2 } /* Name.Label */
+.highlight .nn { color: #F8F8F2 } /* Name.Namespace */
+.highlight .nx { color: #A6E22E } /* Name.Other */
+.highlight .py { color: #F8F8F2 } /* Name.Property */
+.highlight .nt { color: #FF4689 } /* Name.Tag */
+.highlight .nv { color: #F8F8F2 } /* Name.Variable */
+.highlight .ow { color: #FF4689 } /* Operator.Word */
+.highlight .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.highlight .w { color: #F8F8F2 } /* Text.Whitespace */
+.highlight .mb { color: #AE81FF } /* Literal.Number.Bin */
+.highlight .mf { color: #AE81FF } /* Literal.Number.Float */
+.highlight .mh { color: #AE81FF } /* Literal.Number.Hex */
+.highlight .mi { color: #AE81FF } /* Literal.Number.Integer */
+.highlight .mo { color: #AE81FF } /* Literal.Number.Oct */
+.highlight .sa { color: #E6DB74 } /* Literal.String.Affix */
+.highlight .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.highlight .sc { color: #E6DB74 } /* Literal.String.Char */
+.highlight .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.highlight .sd { color: #E6DB74 } /* Literal.String.Doc */
+.highlight .s2 { color: #E6DB74 } /* Literal.String.Double */
+.highlight .se { color: #AE81FF } /* Literal.String.Escape */
+.highlight .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.highlight .si { color: #E6DB74 } /* Literal.String.Interpol */
+.highlight .sx { color: #E6DB74 } /* Literal.String.Other */
+.highlight .sr { color: #E6DB74 } /* Literal.String.Regex */
+.highlight .s1 { color: #E6DB74 } /* Literal.String.Single */
+.highlight .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.highlight .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #A6E22E } /* Name.Function.Magic */
+.highlight .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.highlight .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.highlight .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.highlight .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.highlight .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style></head><body><h1>Process</h1>
+<p>Proxess là 1 tiến trình duy trì và đại diện cho quá trình thực thi của một chương trình.<br>
+Mỗi tiến trình cung cấp các tài nguyên cần thiết để thực thi mã lệnh.<br>
+Process có các thành phần sau :</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private virtual address space</td>
+<td>Không gian địa chỉ ảo riêng</td>
+</tr>
+<tr>
+<td>Executable code</td>
+<td>Mã lệnh của chương trình</td>
+</tr>
+<tr>
+<td>Open handles</td>
+<td>Tham chiếu tới các kernel object Định nghĩa các handle trỏ tới các tài nguyên hệ thống mà tiến trình có quyền truy cập.</td>
+</tr>
+<tr>
+<td>Security context</td>
+<td>Danh tính và quyền của process , Một access token định nghĩa người dùng, các nhóm bảo mật, đặc quyền và các thông tin bảo mật liên quan khác.</td>
+</tr>
+<tr>
+<td>Process ID</td>
+<td>Mã số định danh</td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td>Biến môi trường</td>
+</tr>
+<tr>
+<td>Priority class</td>
+<td>Mức ưu tiên thực thi</td>
+</tr>
+<tr>
+<td>Working set</td>
+<td>Các page hiện nằm trong RAM</td>
+</tr>
+<tr>
+<td>Threads</td>
+<td>Các đơn vị thực thi</td>
+</tr>
+</tbody>
+</table>
+<p>Cấu trúc tiến trình khi được nạp vào bộ nhớ:</p>
+<ul>
+<li>Code: Mã lệnh để tiến trình thực thi.</li>
+<li>Global Variables: Các biến trạng thái được lưu trữ.</li>
+<li>Process Heap: Vùng nhớ heap được định nghĩa để lưu trữ dữ liệu động.</li>
+<li>Process Resources: Định nghĩa các tài nguyên bổ sung khác của tiến trình.</li>
+<li>Environment Block: Cấu trúc dữ liệu dùng để định nghĩa các thông tin của tiến trìn</li>
+</ul>
+<h2>Process Environment Block</h2>
+<p>Ở user mode, cấu trúc đặc biệt quan trọng là PEB — <code>Process Environment Block</code>.<br>
+Cấu trúc PEB:</p>
+<pre class="highlight"><code>PEB
+├── BeingDebugged
+├── ImageBaseAddress
+├── Ldr
+│   ├── InLoadOrderModuleList
+│   ├── InMemoryOrderModuleList
+│   └── InInitializationOrderModuleList
+├── ProcessParameters
+│   ├── ImagePathName
+│   ├── CommandLine
+│   └── Environment
+└── ProcessHeap</code></pre>
+<p>Các thành phần kỹ thuật quan trọng trong PEB:</p>
+<ul>
+<li><code>BeingDebugged</code>: Nằm tại offset 0x02. Là một biến cờ (1 byte) có giá trị là 1 nếu tiến trình đang bị gắn bởi một trình gỡ lỗi (debugger) tại User Mode. Thường được phần mềm kiểm tra (<code>IsDebuggerPresent()</code>) để thực thi các kỹ thuật anti-debugging.</li>
+<li><code>ImageBaseAddress</code>: Chứa địa chỉ cơ sở (base address) trên bộ nhớ ảo nơi mã nhị phân thực thi (.exe) được nạp.</li>
+<li><code>Ldr (PEB_LDR_DATA)</code>: Một trong những trường quan trọng nhất. Nó là một con trỏ trỏ đến cấu trúc <code>PEB_LDR_DATA</code>. Cấu trúc này chứa các danh sách liên kết vòng kép (doubly-linked lists) duy trì thông tin về tất cả các module (file <code>.exe</code> và <code>.dll</code>) đang được nạp vào không gian bộ nhớ của tiến trình. Các danh sách này bao gồm:
+<ul>
+<li><code>InLoadOrderModuleList</code>: Sắp xếp theo thứ tự nạp vào bộ nhớ.</li>
+<li><code>InMemoryOrderModuleList</code>: Sắp xếp theo thứ tự địa chỉ bộ nhớ.</li>
+<li><code>InInitializationOrderModuleList</code>: Sắp xếp theo thứ tự thực thi hàm khởi tạo (DllMain).</li>
+<li><code>ProcessParameters (RTL_USER_PROCESS_PARAMETERS)</code>: Con trỏ chứa thông tin khởi tạo tiến trình, bao gồm đường dẫn tệp thực thi (ImagePathName), dòng lệnh (CommandLine), và các biến môi trường (Environment Variables).</li>
+</ul>
+</li>
+</ul>
+<p>Vị trí và Truy cập: Được truy xuất gián tiếp thông qua con trỏ PEB nằm bên trong TEB của luồng hiện tại.</p>
+<ul>
+<li>Lấy PEB trên x86: mov eax, fs:[0x30]</li>
+<li>Lấy PEB trên x64: mov rax, gs:[0x60]</li>
+</ul>
+<p>Trong reverse engineering, shellcode đôi khi duyệt:</p>
+<pre class="highlight"><code>TEB → PEB → PEB_LDR_DATA → Module list</code></pre>
+<p>để tìm kernel32.dll hoặc ntdll.dll mà không gọi API import trực tiếp.</p>
+<h2>TEB - PEB</h2>
+<p>Tương tác Kỹ thuật giữa TEB và PEB trong Bộ nhớ<br>
+Kiến trúc luồng truy xuất (TEB -&gt; PEB -&gt; Ldr) thường xuyên được sử dụng trong lập trình cấp thấp, phát triển mã khai thác (shellcode) hoặc kỹ thuật phân tích mã độc:</p>
+<ul>
+<li>Đọc thanh ghi đoạn (FS hoặc GS) để xác định vị trí của TEB.</li>
+<li>Đọc giá trị tại offset tương ứng trong TEB (0x30 hoặc 0x60) để lấy địa chỉ cấu trúc PEB.</li>
+<li>Truy cập trường Ldr bên trong PEB để đọc các danh sách liên kết chứa thông tin module.</li>
+<li>Duyệt danh sách (như <code>InMemoryOrderModuleList</code>) để lấy địa chỉ (Base Address) của các DLL cốt lõi (như <code>ntdll.dll</code> hoặc <code>kernel32.dll</code>).</li>
+<li>Phân tích cấu trúc <code>PE</code> của các DLL này để tìm bảng <code>Export Address Table</code>, từ đó tự động phân giải (resolve) địa chỉ của các hàm API cần thiết (như <code>LoadLibraryA</code>, <code>GetProcAddress</code>) mà không phải phụ thuộc vào <code>Windows API Loader</code>.</li>
+</ul>
+<h1>Thread</h1>
+<ul>
+<li>Thread là 1 đơn vị thực thi nhỏ nhất do process triển khai.</li>
+<li>Chức năng cốt lõi của luồng là kiểm soát quá trình thực thi của tiến trình.</li>
+<li>Các luồng dùng chung tài nguyên với tiến trình cha của chúng, bao gồm mã lệnh và các biến toàn cục.</li>
+</ul>
+<p>Ví dụ:</p>
+<pre class="highlight"><code>Process: browser.exe
+
+Thread 1 → xử lý UI
+Thread 2 → xử lý network
+Thread 3 → render
+Thread 4 → decode video</code></pre>
+<p>Một thread gồm có các thành phần sau :</p>
+<pre class="highlight"><code>Instruction pointer
+CPU registers
+Stack
+Thread ID
+Priority
+Scheduling state
+TEB
+TLS
+Exception state</code></pre>
+<p>Các vùng dữ liệu độc lập của một luồng bao gồm:</p>
+<ul>
+<li>Stack: Chứa tất cả dữ liệu cụ thể của luồng như các ngoại lệ và các lệnh gọi thủ tục (procedure calls).</li>
+<li>Thread Local Storage (TLS): Các con trỏ dùng để cấp phát không gian lưu trữ cho một môi trường dữ liệu duy nhất.</li>
+<li>Stack Argument: Một giá trị duy nhất được hệ thống gán cho mỗi luồng.</li>
+<li>Context Structure: Cấu trúc lưu giữ các giá trị thanh ghi máy (machine register) được kernel duy trì.</li>
+</ul>
+<h2>TEB (Thread Environment Block)</h2>
+<p>TEB là cấu trúc dữ liệu được khởi tạo cho mỗi luồng (thread) đang chạy trong hệ thống. Hệ điều hành duy trì một TEB riêng biệt để lưu trữ ngữ cảnh hoạt động cục bộ của luồng đó.<br>
+TEB chứa:</p>
+<pre class="highlight"><code>Thread ID
+Process ID
+Stack base
+Stack limit
+LastErrorValue
+TLS slots
+Pointer tới PEB
+Một số dữ liệu runtime</code></pre>
+<p>Quan hệ:</p>
+<pre class="highlight"><code>Thread
+  ↓
+TEB
+  ↓
+PEB
+  ↓
+Thông tin process</code></pre>
+<p>Trên Windows x64, thường có thể truy cập TEB qua GS.</p>
+<h1>Virtual Memory</h1>
+<ul>
+<li>Virtual memory cung cấp cho mỗi process 1 không gian địa chỉ ảo riêng, ngăn chặn việc ghi trực tiếp vào bộ nhớ vật lý để giảm rủi ro xung đột giữa các ứng dụng.<br>
+<img src="https://hackmd.io/_uploads/rJgQVt8NMl.png" alt="image"><br>
+Một memory manager đảm nhiệm việc dịch các địa chỉ ảo này sang địa chỉ vật lý.</li>
+</ul>
+<pre class="highlight"><code>Program
+   ↓ Virtual Address
+Memory Manager + Page Tables
+   ↓ Physical Address
+RAM</code></pre>
+<h2>page</h2>
+<p>Virtual memory được chia thành các page.<br>
+Kích thước page thông thường:</p>
+<pre class="highlight"><code>4 KB = 4096 bytes = 0x1000</code></pre>
+<p>Ví dụ một vùng 12 KB gồm ba page:</p>
+<pre class="highlight"><code>Page 1: 0x0000 - 0x0FFF
+Page 2: 0x1000 - 0x1FFF
+Page 3: 0x2000 - 0x2FFF</code></pre>
+<p>Mỗi page có thể có trạng thái và protection riêng.</p>
+<table>
+<thead>
+<tr>
+<th>Protection</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAGE_NOACCESS</td>
+<td>Không đọc, ghi, thực thi</td>
+</tr>
+<tr>
+<td>PAGE_READONLY</td>
+<td>Chỉ đọc</td>
+</tr>
+<tr>
+<td>PAGE_READWRITE</td>
+<td>Đọc và ghi</td>
+</tr>
+<tr>
+<td>PAGE_EXECUTE</td>
+<td>Thực thi</td>
+</tr>
+<tr>
+<td>PAGE_EXECUTE_READ</td>
+<td>Đọc và thực thi</td>
+</tr>
+<tr>
+<td>PAGE_EXECUTE_READWRITE</td>
+<td>Đọc, ghi và thực thi</td>
+</tr>
+</tbody>
+</table>
+<h1>DLL</h1>
+<ul>
+<li>DLL là thư viện chứa mã và dữ liệu có khả năng được sử dụng đồng thời bởi nhiều chương trình.</li>
+<li>Kiến trúc DLL thúc đẩy tính module hóa, tái sử dụng mã lệnh, tối ưu bộ nhớ và giảm dung lượng đĩa, giúp hệ điều hành chạy nhanh hơn.</li>
+</ul>
+<p>1 số chức năng:</p>
+<pre class="highlight"><code>user32.dll     → cửa sổ, input, MessageBox
+advapi32.dll   → registry, services, security
+ws2_32.dll     → Winsock networking
+ntdll.dll      → Native API, loader, runtime thấp</code></pre>
+<h2>DllMain</h2>
+<p>DllMain là entry point đặc biệt của DLL.<br>
+Windows loader có thể gọi nó khi:</p>
+<pre class="highlight"><code>DLL_PROCESS_ATTACH
+DLL_THREAD_ATTACH
+DLL_THREAD_DETACH
+DLL_PROCESS_DETACH</code></pre>
+<h2>Load-time dynamic linking</h2>
+<ul>
+<li>Ứng dụng thực hiện các lệnh gọi tường minh đến các hàm DLL; cơ chế này yêu cầu tệp header (.h) và tệp thư viện import (.lib).</li>
+</ul>
+<pre class="highlight"><code>Windows loader
+    ↓
+Đọc Import Table
+    ↓
+Tìm sampleDLL.dll
+    ↓
+Map DLL vào process
+    ↓
+Tìm địa chỉ HelloWorld
+    ↓
+Ghi địa chỉ vào IAT</code></pre>
+<h2>Run-time Dynamic Linking</h2>
+<p>Run-time dynamic linking: Ứng dụng sử dụng hàm <code>LoadLibrary</code> hoặc <code>LoadLibraryEx</code> để tải DLL vào bộ nhớ trong thời gian chạy. Sau đó, hàm <code>GetProcAddress</code> được gọi để định vị các hàm DLL được export. Mã độc thường ưu tiên kỹ thuật run-time linking để dễ dàng thao tác dịch chuyển tệp trong các vùng bộ nhớ.<br>
+Windows:</p>
+<pre class="highlight"><code>Tìm DLL
+Map DLL vào virtual memory
+Resolve dependencies của DLL
+Chạy loader initialization
+Trả về module handle/base</code></pre>
+<ul>
+<li><code>HMODULE</code> về thực tế thường tương ứng với base address của module trong process.</li>
+</ul>
+<h1>Interacting with windows internals.</h1>
+<h2>User Mode và Kernel Mode</h2>
+<p>User Mode: Application thông thường chạy ở user mode.<br>
+Hạn chế:</p>
+<pre class="highlight"><code>Không truy cập tùy ý physical memory
+Không thực thi privileged instructions
+Không trực tiếp điều khiển hardware
+Không đọc kernel memory tùy ý
+Không chỉnh page table trực tiếp</code></pre>
+<p>Kernel Mode : Kernel và phần lớn driver chạy ở kernel mode.<br>
+Có quyền :</p>
+<pre class="highlight"><code>Truy cập memory toàn hệ thống
+Quản lý process/thread
+Quản lý page table
+Xử lý interrupt
+Giao tiếp thiết bị
+Thực thi privileged instruction</code></pre>
+<table>
+<thead>
+<tr>
+<th>User mode</th>
+<th>Kernel mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quyền hạn chế</td>
+<td>Quyền rất cao</td>
+</tr>
+<tr>
+<td>Address space riêng</td>
+<td>Kernel space được chia sẻ theo thiết kế hệ thống</td>
+</tr>
+<tr>
+<td>Không trực tiếp điều khiển phần cứng</td>
+<td>Có thể điều khiển phần cứng qua driver</td>
+</tr>
+<tr>
+<td>Crash thường ảnh hưởng một process</td>
+<td>Crash có thể ảnh hưởng toàn hệ thống</td>
+</tr>
+</tbody>
+</table>
+<h2>Switching point</h2>
+<p>Switching point là vị trí execution chuyển từ user mode sang kernel mode<br>
+<img src="https://hackmd.io/_uploads/rkfWFKU4zx.png" alt="image"><br>
+Trên Windows x64, syscall stub có thể gần giống:</p>
+<pre class="highlight"><code>mov r10, rcx
+mov eax, syscall_number
+syscall
+ret</code></pre>
+<p>Ý nghĩa:</p>
+<pre class="highlight"><code>r10 ← chuẩn bị theo syscall convention
+eax ← số hiệu system service
+syscall → chuyển sang kernel mode
+ret → quay về user mode sau khi hoàn tất</code></pre>
+<p>Syscall number có thể thay đổi giữa các bản Windows, nên hardcode syscall number không phải cách ổn định.</p>
+<h2>C# và CLR</h2>
+<p>Code C# không thường gọi trực tiếp instruction syscall, ứng dụng sẽ thực thi qua CLR trước khi tương tác với Win32 API và tạo system calls.<br>
+Mà gọi như sau :</p>
+<pre class="highlight"><code>C# application
+    ↓
+.NET runtime / CLR
+    ↓
+Managed libraries
+    ↓
+P/Invoke hoặc runtime native implementation
+    ↓
+Win32 API
+    ↓
+ntdll
+    ↓
+System call
+    ↓
+Kernel</code></pre>
+<h1>Hypervisor</h1>
+<p>hypervisor là một thành phần phần mềm đặc quyền cao dùng để ảo hóa tài nguyên máy tính và cô lập các hệ điều hành hoặc môi trường chạy.<br>
+Hyper‑V, VMware, VirtualBox, Xen và KVM là những ví dụ. Hypervisor có thể quản lý CPU, bộ nhớ, thiết bị và ngắt để nhiều máy ảo cùng chạy trên một máy vật lý.<br>
+Xét về cấp độ đặc quyền, Hypervisor hoạt động ở mức cao hơn cả Kernel của hệ điều hành.<br>
+Nhờ mức đặc quyền vượt trội này, Hypervisor không chỉ dùng để chạy nhiều hệ điều hành khách (Guest OS) mà còn có khả năng giám sát và bảo vệ trực tiếp hệ điều hành chủ (Host OS) ở cấp độ sâu hơn những gì bản thân Kernel có thể làm được.</p>
+<h2>Virtualization-Based Security (VBS)</h2>
+<p>Dựa trên kiến trúc Hyper-V, Microsoft tích hợp một tập hợp các dịch vụ bảo mật mới vào Windows 10 gọi là Virtualization-Based Security (VBS). Các cơ chế này bao gồm:</p>
+<ul>
+<li>
+<p>Device Guard: Cung cấp tính năng Hypervisor Code Integrity (HVCI) để kiểm soát chữ ký mã nguồn chặt chẽ hơn KMCS thông thường, cho phép tùy chỉnh chính sách chữ ký của cả mã user-mode và kernel-mode.</p>
+</li>
+<li>
+<p>Hyper Guard: Bảo vệ tính toàn vẹn của các đoạn mã và cấu trúc dữ liệu quan trọng thuộc Kernel và Hypervisor.</p>
+</li>
+<li>
+<p>Credential Guard: Ngăn chặn truy cập trái phép vào các thông tin xác thực (credential) và dữ liệu nhạy cảm của tài khoản domain, tích hợp cùng hệ thống sinh trắc học.</p>
+</li>
+<li>
+<p>Application Guard: Thiết lập một môi trường sandbox có mức độ cô lập cao để vận hành trình duyệt Microsoft Edge.</p>
+</li>
+<li>
+<p>Host Guardian và Shielded Fabric: Sử dụng vi mạch TPM ảo (v-TPM) để bảo vệ bản thân máy ảo không bị xâm nhập bởi cơ sở hạ tầng vật lý đang chạy nó.</p>
+</li>
+</ul>
+<h2>Kiến  trúc Virtual Trust Levels (VTLs)</h2>
+<p>Điểm cốt lõi của VBS là khả năng vô hiệu hóa các cuộc tấn công thông qua driver độc hại hoặc driver chứa lỗi, kể cả khi các mã độc này đã xâm nhập thành công vào Kernel của hệ điều hành. Cơ chế này được thực thi thông qua Virtual Trust Levels (VTLs) do Hypervisor quản lý:</p>
+<ul>
+<li>
+<p>VTL 0: Môi trường có đặc quyền thấp, nơi chạy hệ điều hành thông thường và các thành phần của nó.</p>
+</li>
+<li>
+<p>VTL 1: Môi trường có đặc quyền cao hơn, nơi chạy các công nghệ bảo mật VBS.</p>
+</li>
+</ul>
+<p>Do VTL 1 được cô lập khỏi VTL 0, các mã độc chạy ở đặc quyền Kernel trong VTL 0 cũng không thể can thiệp hoặc sửa đổi dữ liệu nằm trong VTL 1.</p>
+<p>VTLs hoạt động độc lập với các vòng đặc quyền (privilege rings) của vi xử lý vật lý. Bên trong mỗi VTL đều có đầy đủ môi trường user-mode và kernel-mode riêng biệt, và việc phân quyền truy cập xuyên suốt giữa các VTL được kiểm soát độc quyền bởi Hypervisor.</p>
+<h1>firmware</h1>
+<p>Windows cần bảo vệ kernel và hypervisor, nhưng để làm được vậy, các thành phần đó phải được kiểm tra ngay từ lúc khởi động. Boot loader cũng cần được xác thực, nên hệ thống phải có một điểm bắt đầu đáng tin cậy. Theo sách, vai trò này thuộc về firmware UEFI:</p>
+<ul>
+<li>UEFI Secure Boot kiểm tra chữ ký của phần mềm khởi động trước khi cho phép nó chạy. Mục tiêu là ngăn boot component không đáng tin cậy được nạp từ đầu quá trình khởi động.</li>
+<li>TPM có thể ghi nhận (measure) các thành phần đã khởi chạy. Những phép đo này có thể dùng để kiểm tra trạng thái khởi động tại máy hoặc gửi đi để xác minh từ xa (attestation).</li>
+<li>Cập nhật và thu hồi chữ ký giúp xử lý phần mềm khởi động có lỗi hoặc bị xâm phạm; firmware cũng có thể nhận cập nhật.</li>
+</ul>
+<p>Secure Boot xác minh thứ gì được phép khởi chạy; TPM ghi nhận quá trình khởi chạy để có thể đánh giá trạng thái.</p>
+<h1>Objects and handles</h1>
+<p>Object là một đối tượng lúc chạy, được tạo theo một kiểu do hệ thống định nghĩa. Ví dụ: process, thread, file và event. Mỗi object có trạng thái và thuộc tính riêng; process có thể có PID, độ ưu tiên và liên kết tới access token.<br>
+Khác biệt cơ bản giữa một object trong Windows và một cấu trúc dữ liệu thông thường là cấu trúc bên trong của object được thiết kế dạng đóng kín (opaque).</p>
+<ul>
+<li>Mã chương trình không thể trực tiếp đọc hoặc thay đổi bộ nhớ bên trong của object.</li>
+<li>Mọi thao tác trích xuất hay cập nhật dữ liệu đều bắt buộc phải gọi thông qua một hàm dịch vụ đối tượng (object service).</li>
+<li>Thiết kế này giúp tách biệt phần lõi triển khai hệ thống khỏi các mã sử dụng nó, cho phép Windows thay đổi cách thức hoạt động bên trong theo thời gian mà không làm hỏng các phần mềm đang gọi tới đối tượng đó.</li>
+</ul>
+<h2>Object Manager</h2>
+<p>Kernel có một thành phần chuyên trách là Object Manager, sử dụng object để thực thi 4 nhiệm vụ quản trị cốt lõi:</p>
+<ul>
+<li>Định danh: Cung cấp định dạng tên dễ đọc đối với con người cho các tài nguyên hệ thống.</li>
+<li>Chia sẻ: Quản lý việc dùng chung tài nguyên và dữ liệu giữa các tiến trình khác nhau.</li>
+<li>Bảo vệ: Kiểm soát truy cập, ngăn chặn việc sử dụng tài nguyên trái phép.</li>
+<li>Theo dõi tham chiếu (Reference tracking): Đếm số lượng liên kết đến đối tượng và tự động giải phóng vùng nhớ (deallocate) khi đối tượng không còn được sử dụng.</li>
+</ul>
+<p>Handle là một tham chiếu mà process dùng để làm việc với object. Có thể hình dung handle như “vé truy cập” qua đó chương trình yêu cầu thao tác trên tài nguyên; quyền cụ thể phụ thuộc vào cách handle được mở hoặc tạo.</p>
+<h1>Security</h1>
+<p>Hệ thống sử dụng ba cơ chế phân quyền đối với các đối tượng:</p>
+<h2>Discretionary Access Control (Kiểm soát truy cập tùy ý - DAC):</h2>
+<p>Cơ chế này cho phép chủ sở hữu tài nguyên cấp hoặc từ chối quyền truy cập dựa trên danh sách kiểm soát truy cập (Access Control List - ACL). Khi một tiến trình gọi đối tượng, hệ thống sẽ đối chiếu Security Context (ngữ cảnh bảo mật) của tiến trình đó với ACL.</p>
+<p>Từ Windows 8 và Server 2012, cơ chế này được nâng cấp với Dynamic Access Control (Attribute-based access control). Thay vì cấp quyền tĩnh theo từng user/group, quyền được cấp dựa trên các thuộc tính (claims) như &quot;Cấp độ: Tuyệt mật&quot;. Hệ thống tự động phân tích các thuộc tính này qua Active Directory và SQL, loại bỏ thao tác quản lý nhóm phân cấp thủ công.</p>
+<h1>Privileged Access Control (Kiểm soát truy cập đặc quyền):</h1>
+<p>Cung cấp cơ chế ghi đè DAC khi cần thiết.</p>
+<p>Áp dụng khi quản trị viên (Administrator) cần tiếp quản quyền sở hữu (Take Ownership) các tệp tin của những tài khoản người dùng không còn tồn tại trên hệ thống để thực hiện thay đổi quyền (rights).</p>
+<h2>Mandatory Integrity Control (Kiểm soát toàn vẹn bắt buộc - MIC):</h2>
+<p>Hoạt động như một lớp bảo mật bổ sung để thiết lập giới hạn ngay bên trong cùng một tài khoản người dùng.</p>
+<p>MIC được sử dụng để cách ly các tiến trình (ví dụ: Protected Mode trong trình duyệt) hoặc ngăn chặn các tiến trình đang chạy ở quyền chuẩn can thiệp vào đối tượng của tiến trình đang chạy bằng quyền quản trị viên cấp cao (Elevated Administrator), làm nền tảng cho User Account Control (UAC).</p>
+<h1>Kiến trúc AppContainer (Sandboxing)</h1>
+<p>Được giới thiệu từ Windows 8, AppContainer là một môi trường cách ly (sandbox) dùng để lưu trữ các Windows Apps (như Microsoft Edge).</p>
+<p>Tiến trình bên trong AppContainer bị cô lập hoàn toàn với các AppContainer khác và với các ứng dụng thông thường ngoài hệ thống.</p>
+<p>Mã chạy trong AppContainer chỉ có thể giao tiếp với hệ thống thông qua các tiến trình trung gian (brokers) và các quy ước nghiêm ngặt (contracts) do Windows Runtime cung cấp.</p>
+<p>Việc triển khai kiến trúc AppContainer bắt buộc các nhà phát triển chuyển đổi mô hình lập trình từ dạng đơn tiến trình đa luồng (multithreaded single-process) sang mô hình đa tiến trình (multi-process).</p>
+<h1>Registry</h1>
+<p>Registry là một cơ sở dữ liệu hệ thống (system database) của Windows, được sử dụng để lưu trữ các thông tin thiết yếu phục vụ cho quá trình vận hành hệ điều hành. Các loại dữ liệu chính bao gồm:</p>
+<ul>
+<li>Thông tin khởi động và cấu hình phần cứng.</li>
+<li>Cài đặt phần mềm áp dụng trên toàn hệ thống (system-wide software settings) để điều khiển hoạt động của Windows.</li>
+<li>Cơ sở dữ liệu bảo mật (security database).</li>
+<li>Cấu hình riêng biệt cho từng tài khoản người dùng (per-user configuration settings).</li>
+</ul>
+<h1>Code inject</h1>
+<p>Quá trình làm :</p>
+<pre class="highlight"><code>OpenProcess
+    ↓
+VirtualAllocEx
+    ↓
+WriteProcessMemory
+    ↓
+CreateRemoteThread</code></pre>
+<p>Về mặt khái niệm:</p>
+<pre class="highlight"><code>1. Lấy handle tới process đích
+2. Cấp phát memory trong process đích
+3. Ghi dữ liệu/code vào vùng đó
+4. Tạo thread trong process đích</code></pre>
+<p>Để lấy handle của 1 process , ta sẽ dùng <code>OpenProcess</code></p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">hProcess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenProcess</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">	</span><span class="n">PROCESS_ALL_ACCESS</span><span class="p">,</span><span class="w"> </span><span class="c1">// Defines access rights</span>
+<span class="line-number">3</span><span class="w">	</span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="c1">// Target handle will not be inhereted</span>
+<span class="line-number">4</span><span class="w">	</span><span class="n">DWORD</span><span class="p">(</span><span class="n">atoi</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="w"> </span><span class="c1">// Local process supplied by command-line arguments </span>
+<span class="line-number">5</span><span class="p">);</span></code></pre>
+<p>Dùng <code>VirtualAllocEx</code> để cấp phát một vùng bộ nhớ với các quyền truy cập được định nghĩa (ví dụ: PAGE_EXECUTE_READWRITE).</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">remoteBuffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VirtualAllocEx</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">	</span><span class="n">hProcess</span><span class="p">,</span><span class="w"> </span><span class="c1">// Opened target process</span>
+<span class="line-number">3</span><span class="w">	</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span>
+<span class="line-number">4</span><span class="w">	</span><span class="k">sizeof</span><span class="w"> </span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="c1">// Region size of memory allocation</span>
+<span class="line-number">5</span><span class="w">	</span><span class="p">(</span><span class="n">MEM_RESERVE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">MEM_COMMIT</span><span class="p">),</span><span class="w"> </span><span class="c1">// Reserves and commits pages</span>
+<span class="line-number">6</span><span class="w">	</span><span class="n">PAGE_EXECUTE_READWRITE</span><span class="w"> </span><span class="c1">// Enables execution and read/write access to the commited pages</span>
+<span class="line-number">7</span><span class="p">);</span></code></pre>
+<p>Dùng <code>WriteProcessMemory</code> để ghi payload vào vùng nhớ được cấp phát</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">WriteProcessMemory</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">	</span><span class="n">hProcess</span><span class="p">,</span><span class="w"> </span><span class="c1">// Opened target process</span>
+<span class="line-number">3</span><span class="w">	</span><span class="n">remoteBuffer</span><span class="p">,</span><span class="w"> </span><span class="c1">// Allocated memory region</span>
+<span class="line-number">4</span><span class="w">	</span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="c1">// Data to write</span>
+<span class="line-number">5</span><span class="w">	</span><span class="k">sizeof</span><span class="w"> </span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="c1">// byte size of data</span>
+<span class="line-number">6</span><span class="w">	</span><span class="nb">NULL</span>
+<span class="line-number">7</span><span class="p">);</span></code></pre>
+<p>Để thực thi ta sẽ dùng <code>CreateRemoteThread</code> : Dùng để khởi tạo một luồng thực thi payload trực tiếp từ vùng bộ nhớ nội bộ của tiến trình.</p>
+<div class="code-label">cpp</div><pre class="highlight"><code><span class="line-number">1</span><span class="n">remoteThread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateRemoteThread</span><span class="p">(</span>
+<span class="line-number">2</span><span class="w">	</span><span class="n">hProcess</span><span class="p">,</span><span class="w"> </span><span class="c1">// Opened target process</span>
+<span class="line-number">3</span><span class="w">	</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span>
+<span class="line-number">4</span><span class="w">	</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// Default size of the stack</span>
+<span class="line-number">5</span><span class="w">	</span><span class="p">(</span><span class="n">LPTHREAD_START_ROUTINE</span><span class="p">)</span><span class="n">remoteBuffer</span><span class="p">,</span><span class="w"> </span><span class="c1">// Pointer to the starting address of the thread</span>
+<span class="line-number">6</span><span class="w">	</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span>
+<span class="line-number">7</span><span class="w">	</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// Ran immediately after creation</span>
+<span class="line-number">8</span><span class="w">	</span><span class="nb">NULL</span>
+<span class="line-number">9</span><span class="p">);</span></code></pre>
+<h1>Tổng kết</h1>
+<table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>Không gian chứa tài nguyên của chương trình</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>Thành phần thực thi code</td>
+</tr>
+<tr>
+<td>PEB</td>
+<td>Thông tin process ở user mode</td>
+</tr>
+<tr>
+<td>TEB</td>
+<td>Thông tin riêng của thread</td>
+</tr>
+<tr>
+<td>Virtual Memory</td>
+<td>Không gian địa chỉ riêng của process</td>
+</tr>
+<tr>
+<td>DLL</td>
+<td>Module code được load động</td>
+</tr>
+<tr>
+<td>PE Header</td>
+<td>Mô tả cấu trúc EXE/DLL</td>
+</tr>
+<tr>
+<td>IAT</td>
+<td>Chứa địa chỉ các API được import</td>
+</tr>
+<tr>
+<td>EAT</td>
+<td>Danh sách function DLL export</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>Tham chiếu tới kernel object</td>
+</tr>
+<tr>
+<td>ntdll.dll</td>
+<td>Cầu nối gần nhất giữa user mode và syscall</td>
+</tr>
+<tr>
+<td>EPROCESS</td>
+<td>Cấu trúc process ở kernel</td>
+</tr>
+<tr>
+<td>ETHREAD</td>
+<td>Cấu trúc thread ở kernel</td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code>1. Người dùng chạy program.exe
+2. Windows kiểm tra định dạng PE
+3. Loader tạo virtual address space
+4. Map các section của EXE
+5. Load DLL phụ thuộc
+6. Resolve Import Address Table
+7. Thực hiện relocation nếu cần
+8. Thiết lập PEB
+9. Tạo primary thread và TEB
+10. Chuẩn bị stack
+11. Chạy TLS callbacks nếu có
+12. Chuyển tới entry point
+13. Chương trình gọi Windows API
+14. ntdll chuyển yêu cầu thành system call
+15. Kernel xử lý yêu cầu</code></pre>
+<p>Mối liên hệ</p>
+<pre class="highlight"><code>1. File PE nằm trên ổ đĩa
+            ↓
+2. Windows loader tạo process
+            ↓
+3. Process có private virtual address space
+            ↓
+4. EXE và DLL được map vào address space
+            ↓
+5. PEB lưu thông tin process và module
+            ↓
+6. Windows tạo primary thread
+            ↓
+7. Thread có TEB, stack và CPU context
+            ↓
+8. Scheduler cho thread chạy trên CPU
+            ↓
+9. Code gọi Win32 API
+            ↓
+10. API có thể đi qua ntdll
+            ↓
+11. System call chuyển sang kernel mode
+            ↓
+12. Kernel kiểm tra token và handle
+            ↓
+13. Kernel thao tác memory, file hoặc hardware
+            ↓
+14. Kết quả trả về user mode</code></pre>
+</body></html>
